@@ -1,0 +1,53 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0014
+art: aufgabe
+titel: Unteragenten und geschriebene Dateien
+beschreibung: Task und Agent zählen als Unteragent; drei verschiedene Dateien; Werkzeuge im Seitenstrang
+  zählen zum Agenten, ein Auftrag im Seitenstrang nicht zur Person.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0014.jsonl
+  sha256: 4c8cca5e286c9775c77d48fc92ab7ba4689df14a7587ce47d3bfceedff0ce7cf
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.subagent_calls:
+    exakt: 2
+  agent.files_written:
+    exakt: 3
+  agent.tool_calls:
+    exakt: 7
+  outcome.commits:
+    exakt: 0
+  outcome.test_runs:
+    exakt: 1
+  outcome.test_runs_ok:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- unteragent
+- dateien

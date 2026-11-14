@@ -1,0 +1,40 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0022
+art: aufgabe
+titel: Zusammenfassung nach dem Verdichten
+beschreibung: Die eingefügte Zusammenfassung (isCompactSummary) ist kein Auftrag; die Aufträge davor und
+  danach zählen.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0022.jsonl
+  sha256: 29953d47d652e507fbd026f2830f7ad994a4bfe0cf03fba896a9763814e7d2c3
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- meta

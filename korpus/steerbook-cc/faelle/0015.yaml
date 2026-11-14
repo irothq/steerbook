@@ -1,0 +1,31 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0015
+art: aufgabe
+titel: Modelle und Züge
+beschreibung: Datensätze mit gleicher message.id sind ein Zug; '<synthetic>' ist weder Modell noch Zug.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0015.jsonl
+  sha256: 0352cb194dbdfcb8f9f0f4e49827f6b293efb5b9c26477228afdc94b48d1b24c
+erwartet:
+  models:
+    menge:
+    - claude-fable-5-1
+    - claude-opus-5-5
+  agent.turns:
+    exakt: 2
+  agent.tool_calls:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- modelle

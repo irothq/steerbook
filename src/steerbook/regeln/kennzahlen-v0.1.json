@@ -1,0 +1,22 @@
+{
+  "schema": "steerbook/kennzahlen/v0.1",
+  "hinweis": "Selbst ausgestellt; die Zahlen sind aus den Sitzungsprotokollen reproduzierbar, nicht von Dritten bestätigt. Keine Zertifizierung.",
+  "kennzahlen": [
+    {"id": "sitzungen", "name": "Sitzungen", "art": "RawScore", "formel": "Anzahl Sitzungsnachweise; je session_ref zählt der mit den meisten Zeilen"},
+    {"id": "aktive_stunden", "name": "Aktive Stunden", "art": "RawScore", "formel": "Summe active_seconds / 3600, eine Nachkommastelle, kaufmännisch gerundet"},
+    {"id": "auftraege", "name": "Aufträge der Person", "art": "RawScore", "formel": "Summe human.prompts"},
+    {"id": "eingriffe", "name": "Eingriffe mitten im Zug", "art": "RawScore", "formel": "Summe human.interventions"},
+    {"id": "unterbrechungen", "name": "Unterbrechungen", "art": "RawScore", "formel": "Summe human.interruptions"},
+    {"id": "ablehnungen", "name": "Abgelehnte Werkzeugaufrufe", "art": "RawScore", "formel": "Summe human.rejections"},
+    {"id": "korrekturen", "name": "Korrekturen", "art": "RawScore", "formel": "Summe human.corrections"},
+    {"id": "uebernahmen", "name": "Übernahmen (Vorschlag vor Annahme geändert)", "art": "RawScore", "formel": "Summe human.takeovers"},
+    {"id": "werkzeugaufrufe", "name": "Werkzeugaufrufe des Agenten", "art": "RawScore", "formel": "Summe agent.tool_calls"},
+    {"id": "testlaeufe", "name": "Testläufe", "art": "RawScore", "formel": "Summe outcome.test_runs"},
+    {"id": "commits", "name": "Commits", "art": "RawScore", "formel": "Summe outcome.commits"},
+    {"id": "korrekturquote", "name": "Korrekturquote", "art": "Percent", "formel": "korrekturen / auftraege × 100, eine Nachkommastelle; 0.0 ohne Aufträge"},
+    {"id": "ablehnungsquote", "name": "Ablehnungsquote", "art": "Percent", "formel": "ablehnungen / werkzeugaufrufe × 100, eine Nachkommastelle; 0.0 ohne Aufrufe"},
+    {"id": "eingriffe_je_stunde", "name": "Eingriffe je aktive Stunde", "art": "RawScore", "formel": "eingriffe × 3600 / Summe active_seconds, eine Nachkommastelle; 0.0 ohne aktive Zeit"},
+    {"id": "werkzeuge", "name": "Verschiedene Agentenwerkzeuge", "art": "RawScore", "formel": "Anzahl verschiedener tool.name"},
+    {"id": "modelle", "name": "Verschiedene Modelle", "art": "RawScore", "formel": "Anzahl verschiedener Einträge in models"}
+  ]
+}

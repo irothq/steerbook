@@ -1,0 +1,52 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0011
+art: aufgabe
+titel: Herkunft der Anstöße
+beschreibung: Nur turnOrigin human zählt als Auftrag der Person; andere Herkünfte getrennt, unbekannte
+  als unknown; origin.kind ersetzt fehlendes turnOrigin.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0011.jsonl
+  sha256: 79fc0d9e7803bbf0cd07e85dc554991c117c89d9f631949742fd1dd3811a87af
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  other_prompts.peer:
+    exakt: 2
+  other_prompts.task_notification:
+    exakt: 2
+  other_prompts.scheduled:
+    exakt: 1
+  other_prompts.system:
+    exakt: 0
+  other_prompts.sdk:
+    exakt: 1
+  other_prompts.unknown:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- herkunft

@@ -1,0 +1,39 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0024
+art: aufgabe
+titel: Genehmigung durch einen Hook ist keine der Person
+beschreibung: permissionDecision.source hook zählt nicht als approvals.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0024.jsonl
+  sha256: 1318bed0a8b441127ed9d1ecc9cf262d85175c19b9cda2baae56db642b584ab3
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- genehmigung

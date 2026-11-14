@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:steerbook:schema:record:v0.1",
+  "title": "Steerbook-Sitzungsnachweis v0.1",
+  "description": "Ein Nachweis je Agentensitzung: nur Zählungen, Zeiten und Hashes, kein Inhalt. Selbst ausgestellt und aus dem Protokoll reproduzierbar.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "id", "tool", "models", "session_ref", "project_ref", "started", "ended",
+    "active_seconds", "transcript", "human", "agent", "other_prompts", "outcome", "extractor",
+    "attestation", "heuristic"
+  ],
+  "properties": {
+    "schema": {"const": "steerbook/record/v0.1"},
+    "id": {"type": "string", "pattern": "^urn:steerbook:record:[0-9a-f]{32}$"},
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"$ref": "#/$defs/kennung"},
+        "version": {"type": "string", "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,39}$"},
+        "entrypoint": {"$ref": "#/$defs/kennung"}
+      }
+    },
+    "models": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 20,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.:@/_-]{0,79}$"}
+    },
+    "session_ref": {"$ref": "#/$defs/verweis"},
+    "project_ref": {"$ref": "#/$defs/verweis"},
+    "domain": {
+      "type": "string",
+      "pattern": "^http://data\\.europa\\.eu/esco/(occupation|skill|isco)/[A-Za-z0-9-]{1,64}$"
+    },
+    "started": {"$ref": "#/$defs/zeit"},
+    "ended": {"$ref": "#/$defs/zeit"},
+    "active_seconds": {"$ref": "#/$defs/zahl"},
+    "transcript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "lines", "bytes", "invalid_lines", "partial"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "lines": {"$ref": "#/$defs/zahl"},
+        "bytes": {"$ref": "#/$defs/zahl"},
+        "invalid_lines": {"$ref": "#/$defs/zahl"},
+        "partial": {"type": "boolean"}
+      }
+    },
+    "human": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompts", "interventions", "interruptions", "rejections", "approvals", "takeovers",
+        "external_edits", "corrections"
+      ],
+      "properties": {
+        "prompts": {"$ref": "#/$defs/zahl"},
+        "interventions": {"$ref": "#/$defs/zahl"},
+        "interruptions": {"$ref": "#/$defs/zahl"},
+        "rejections": {"$ref": "#/$defs/zahl"},
+        "approvals": {"$ref": "#/$defs/zahl"},
+        "takeovers": {"$ref": "#/$defs/zahl"},
+        "external_edits": {"$ref": "#/$defs/zahl"},
+        "corrections": {"$ref": "#/$defs/zahl"}
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turns", "tool_calls", "files_written", "policy_blocks", "subagent_calls"],
+      "properties": {
+        "turns": {"$ref": "#/$defs/zahl"},
+        "tool_calls": {"$ref": "#/$defs/zahl"},
+        "files_written": {"$ref": "#/$defs/zahl"},
+        "policy_blocks": {"$ref": "#/$defs/zahl"},
+        "subagent_calls": {"$ref": "#/$defs/zahl"}
+      }
+    },
+    "other_prompts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["peer", "task_notification", "scheduled", "system", "sdk", "unknown"],
+      "properties": {
+        "peer": {"$ref": "#/$defs/zahl"},
+        "task_notification": {"$ref": "#/$defs/zahl"},
+        "scheduled": {"$ref": "#/$defs/zahl"},
+        "system": {"$ref": "#/$defs/zahl"},
+        "sdk": {"$ref": "#/$defs/zahl"},
+        "unknown": {"$ref": "#/$defs/zahl"}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commits", "test_runs", "test_runs_ok"],
+      "properties": {
+        "commits": {"$ref": "#/$defs/zahl"},
+        "test_runs": {"$ref": "#/$defs/zahl"},
+        "test_runs_ok": {"$ref": "#/$defs/zahl"}
+      }
+    },
+    "extractor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "reader", "ruleset_sha256"],
+      "properties": {
+        "name": {"$ref": "#/$defs/kennung"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "reader": {"type": "string", "pattern": "^[a-z0-9-]+/[0-9]+$"},
+        "ruleset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "attestation": {"enum": ["self+reproducible"]},
+    "heuristic": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "human.prompts", "human.interventions", "human.external_edits", "human.corrections",
+          "outcome.commits", "outcome.test_runs", "outcome.test_runs_ok", "agent.files_written"
+        ]
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "kid", "jws"],
+      "properties": {
+        "type": {"const": "steerbook/jws-detached/v1"},
+        "kid": {"type": "string", "pattern": "^did:jwk:[A-Za-z0-9_-]+#0$"},
+        "jws": {"type": "string", "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"}
+      }
+    }
+  },
+  "$defs": {
+    "zahl": {"type": "integer", "minimum": 0, "maximum": 1000000000},
+    "verweis": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "kennung": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+    "zeit": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Hashes rechnen über die Bytes der Dateien: keine Zeilenende-Umwandlung.
+korpus/** -text
+beispiele/** -text
+
+# Nicht in die Veröffentlichung (git archive): interne Planung und Arbeitsstand.
+PLAN.md export-ignore
+ESTADO.md export-ignore
+RELEVO.md export-ignore

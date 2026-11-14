@@ -1,0 +1,32 @@
+schema: steerbook/regelwerk-aufsicht/v0.1
+hinweis: >-
+  Abgeleitet nach diesen öffentlichen Regeln aus selbst signierten Steerbook-Sitzungsnachweisen.
+  Keine Prüfung, kein Kurs, keine Zertifizierung, keine Erlaubnis und kein Nachweis nach Art. 14
+  oder Art. 26 KI-VO. Sagt nur: in diesem Umfang hat die Person KI-Agenten nachweisbar
+  beaufsichtigt (unterbrochen, eingegriffen, abgelehnt, übernommen). Schwellen sind ein Entwurf
+  und nicht an echten Daten geeicht.
+gueltig_tage: 365
+zeitraum_tage: 365
+messgroessen:
+  sitzungen: Anzahl Sitzungsnachweise im Zeitraum (je session_ref der längste)
+  tage: Anzahl verschiedener Kalendertage (UTC) mit Sitzungsbeginn
+  aktive_stunden: Summe active_seconds / 3600
+  auftraege: Summe human.prompts
+  eingriffe: Summe human.interventions + human.rejections + human.takeovers
+  eingriffsquote: eingriffe / auftraege × 100 (Prozent)
+  modelle: Anzahl verschiedener Modelle
+# Mindestwerte je Stufe; eine Stufe gilt, wenn alle ihre Werte erreicht sind. Eine Quote von 0
+# heißt: nie eingegriffen — dann gibt es keinen Aufsichtsnachweis, egal wie viele Sitzungen.
+stufen:
+  - stufe: 1
+    name: Aufsicht Stufe 1
+    mindestens: {sitzungen: 20, tage: 5, aktive_stunden: 10, auftraege: 100, eingriffe: 10,
+                 eingriffsquote_promille: 20, modelle: 1}
+  - stufe: 2
+    name: Aufsicht Stufe 2
+    mindestens: {sitzungen: 100, tage: 20, aktive_stunden: 50, auftraege: 500, eingriffe: 50,
+                 eingriffsquote_promille: 20, modelle: 1}
+  - stufe: 3
+    name: Aufsicht Stufe 3
+    mindestens: {sitzungen: 300, tage: 60, aktive_stunden: 200, auftraege: 2000, eingriffe: 200,
+                 eingriffsquote_promille: 20, modelle: 2}

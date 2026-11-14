@@ -1,0 +1,29 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0013
+art: aufgabe
+titel: Aktive Zeit ohne Pausen über 10 Minuten
+beschreibung: 'Lücken bis 600 s zählen, größere nicht: 60 + 600 = 660 s aktiv.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0013.jsonl
+  sha256: 91e5db2af2e7502aad4a09c1b103118d4f7f69df3da0f01ca657d591edf47db5
+erwartet:
+  active_seconds:
+    exakt: 660
+  started:
+    exakt: '2026-11-06T09:00:00Z'
+  ended:
+    exakt: '2026-11-06T09:31:00Z'
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- zeit

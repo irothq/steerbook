@@ -1,0 +1,21 @@
+schema: pruefstand/korpus/v1
+id: steerbook-cc
+version: "2026.11"
+titel: Steerbook-Extraktor für Claude-Code-Protokolle
+beschreibung: >
+  Synthetische Claude-Code-Sitzungsprotokolle (JSONL) mit von Hand festgelegten Zählungen
+  menschlicher Mitarbeit. Prüft, ob ein Extraktor aus einem Protokoll den Steerbook-Sitzungsnachweis
+  (steerbook/record/v0.1) richtig zählt. Erzeugt mit bauen.py; Ausgabe des Systems unter Prüfung ist
+  der Sitzungsnachweis als JSON, die Pfade in `erwartet` zeigen in ihn hinein.
+sprache: de
+lizenz: CC-BY-4.0
+herausgeber: irot Steerbook
+kriterium:
+  art: alle
+eingabe_schema:
+  type: object
+  additionalProperties: false
+  required: [transkript, salz_hex]
+  properties:
+    transkript: {const: transkript}
+    salz_hex: {type: string, pattern: "^[0-9a-f]{64}$"}

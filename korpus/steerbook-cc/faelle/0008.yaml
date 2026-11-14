@@ -1,0 +1,39 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0008
+art: aufgabe
+titel: Dateien außerhalb des Agenten geändert
+beschreibung: 'edited_text_file zählt je Datei einmal (heuristisch: Person, Formatierer oder andere Sitzung).'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0008.jsonl
+  sha256: 3fe814d38bb09705492e3aaaf6167dc66fd613aa7d63f90239e17c63504e7710
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 2
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- extern

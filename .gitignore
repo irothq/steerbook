@@ -1,0 +1,17 @@
+.venv/
+.claude/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+# Private Schlüssel und echte Sitzungsprotokolle gehören nie ins Repository.
+*.key
+*-privat.json
+*-privat.pem
+.steerbook/
+vorschau/
+# Offizielles OB-3.0-Schema von 1EdTech: nur lokal (tests/daten/ob3/HERKUNFT.md)
+tests/daten/ob3/*.json
+build/
+dist/

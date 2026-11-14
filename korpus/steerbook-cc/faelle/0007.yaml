@@ -1,0 +1,41 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0007
+art: aufgabe
+titel: 'Übernahme: Person ändert den Vorschlag vor dem Annehmen'
+beschreibung: toolUseResult.userModified true zählt einmal; false nicht.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0007.jsonl
+  sha256: 7c2e2eafda29ab69f3751fc241eeac0b211b1a2fec430f49b1864cd62e316c40
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 1
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.files_written:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- uebernahme

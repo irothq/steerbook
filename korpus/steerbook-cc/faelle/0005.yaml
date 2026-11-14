@@ -1,0 +1,42 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0005
+art: aufgabe
+titel: Nachricht der Person mitten im Zug
+beschreibung: queued_command mit humanTurn/origin human zählt als Auftrag und Eingriff; die einer anderen
+  Sitzung nicht.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0005.jsonl
+  sha256: 39fbd2bd1842fe4b212c55801b37384232021d41a167aa1a61a54759f55d5454
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 1
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  other_prompts.peer:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- eingriff

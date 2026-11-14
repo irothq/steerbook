@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pruefstand:schema:fall:v1",
+  "title": "Prüfstand-Fall v1",
+  "description": "Ein Prüffall: Eingabe, erwartete Ausgabe mit Vergleichsregel, Fundstelle, Gültigkeit, Status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "art", "titel", "eingabe", "erwartet", "gueltig_ab", "status", "herkunft"],
+  "properties": {
+    "schema": {"const": "pruefstand/fall/v1"},
+    "id": {"$ref": "#/$defs/fall_id"},
+    "art": {"enum": ["berechnung", "entscheidung", "erkennung", "aufgabe"]},
+    "titel": {"type": "string", "minLength": 3, "maxLength": 200},
+    "beschreibung": {"type": "string"},
+    "eingabe": {"type": "object"},
+    "dateien": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/datei"}
+    },
+    "erwartet": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*(\\.([A-Za-z_][A-Za-z0-9_]*|[0-9]+))*$"
+      },
+      "additionalProperties": {"$ref": "#/$defs/vergleich"}
+    },
+    "rechtsgrundlage": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/fundstelle"}
+    },
+    "gueltig_ab": {"type": "string", "format": "date"},
+    "gueltig_bis": {"type": ["string", "null"], "format": "date"},
+    "status": {"enum": ["entwurf", "geprueft", "validiert", "veraltet"]},
+    "ersetzt_durch": {"$ref": "#/$defs/fall_id"},
+    "herkunft": {"$ref": "#/$defs/herkunft"},
+    "gewicht": {"type": "number", "exclusiveMinimum": 0},
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^\\S+$", "maxLength": 60}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"art": {"enum": ["berechnung", "entscheidung"]}}, "required": ["art"]},
+      "then": {"required": ["rechtsgrundlage"], "properties": {"rechtsgrundlage": {"minItems": 1}}}
+    }
+  ],
+  "$defs": {
+    "fall_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*/[0-9]{4}/[0-9]{4}$"
+    },
+    "vergleich": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["exakt"],
+          "properties": {"exakt": {}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["zahl"],
+          "properties": {
+            "zahl": {"type": "number"},
+            "toleranz_abs": {"type": "number", "minimum": 0},
+            "toleranz_rel": {"type": "number", "minimum": 0}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["menge"],
+          "properties": {"menge": {"type": "array"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["einer_von"],
+          "properties": {"einer_von": {"type": "array", "minItems": 1}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["muster"],
+          "properties": {"muster": {"type": "string", "minLength": 1}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["pruefer"],
+          "properties": {"pruefer": {"type": "string", "pattern": "^[a-z_][a-z0-9_]*$"}}
+        }
+      ]
+    },
+    "fundstelle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fundstelle", "abgerufen"],
+      "properties": {
+        "fundstelle": {"type": "string", "minLength": 2, "maxLength": 200},
+        "eli": {"type": "string", "minLength": 4},
+        "url": {"type": "string", "pattern": "^https://"},
+        "zitat": {"type": "string", "maxLength": 600},
+        "abgerufen": {"type": "string", "format": "date"}
+      }
+    },
+    "herkunft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["erzeugt", "quelle", "erzeugt_am"],
+      "properties": {
+        "erzeugt": {"enum": ["ki", "hand"]},
+        "quelle": {"type": "string", "minLength": 2},
+        "erzeugt_am": {"type": "string", "format": "date"},
+        "pruefungen": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stufe", "rolle", "am"],
+            "properties": {
+              "stufe": {"enum": ["geprueft", "validiert"]},
+              "rolle": {"type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[^@]*$"},
+              "am": {"type": "string", "format": "date"},
+              "anmerkung": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "datei": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "pfad", "sha256"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "pfad": {"type": "string", "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]+$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

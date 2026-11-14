@@ -1,0 +1,45 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0026
+art: aufgabe
+titel: Nachrichten einer koordinierenden Sitzung
+beschreibung: 'origin.kind coordinator (ab 2.1.266) ist nie die Person: mit isMeta zählt es gar nicht,
+  ohne isMeta als system.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0026.jsonl
+  sha256: a26035b0636c44391110f56220b1d92b5cb2c0884a3898371b3647b7d7836248
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  other_prompts.system:
+    exakt: 1
+  other_prompts.unknown:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- herkunft
+- drift

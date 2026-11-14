@@ -1,0 +1,58 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0001
+art: aufgabe
+titel: Minimale Sitzung
+beschreibung: Ein Auftrag, eine Antwort.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0001.jsonl
+  sha256: 6d6d7dc9a6c783f432da8104a0e92aa26168d41533a0bea67e66ee01fb1f5735
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.turns:
+    exakt: 1
+  agent.tool_calls:
+    exakt: 0
+  outcome.commits:
+    exakt: 0
+  outcome.test_runs:
+    exakt: 0
+  outcome.test_runs_ok:
+    exakt: 0
+  models:
+    menge:
+    - claude-opus-5-5
+  active_seconds:
+    exakt: 5
+  started:
+    exakt: '2026-11-06T09:00:00Z'
+  ended:
+    exakt: '2026-11-06T09:00:05Z'
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- grundfall

@@ -1,0 +1,39 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0018
+art: aufgabe
+titel: Auftrag nur als Bild
+beschreibung: Ein Bildschirmfoto ohne Text ist ein Auftrag der Person; mit Text auch.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0018.jsonl
+  sha256: 908af4327b873350ce0301d2939fb18644cf4e7101fbcb95fc09601fd25b88a3
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- bild

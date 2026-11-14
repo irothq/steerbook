@@ -1,0 +1,48 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0027
+art: aufgabe
+titel: Zeit außerhalb des Bereichs, loses Ersatzzeichen
+beschreibung: 'Eine Zeit, die in UTC vor Jahr 1 oder nach Jahr 9999 läge, zählt nicht als Zeit; ihr Auftrag
+  zählt trotzdem. Ein loses Ersatzzeichen in Sitzung und Ordner bricht nichts: Zeiten 08:59:55, 09:00:00,
+  09:00:05; aktiv 10 s.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0027.jsonl
+  sha256: 6fbf5b28d44cda407b3edf2f2ae27d7033b2074fe6ca06379fe2d117943fec64
+erwartet:
+  human.prompts:
+    exakt: 4
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  active_seconds:
+    exakt: 10
+  started:
+    exakt: '2026-11-06T08:59:55Z'
+  ended:
+    exakt: '2026-11-06T09:00:05Z'
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- zeit
+- robust

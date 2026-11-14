@@ -1,0 +1,47 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0004
+art: aufgabe
+titel: Unterbrechung und Korrektur
+beschreibung: Die Person unterbricht; der nächste Auftrag ist eine Korrektur. Ein Testlauf grün.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0004.jsonl
+  sha256: 42bde7ac9307ce37d359a47f446d822a9047bd1661e6f7c6f11bb1ebfd7aefbd
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 1
+  human.interruptions:
+    exakt: 1
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 1
+  outcome.commits:
+    exakt: 0
+  outcome.test_runs:
+    exakt: 1
+  outcome.test_runs_ok:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- unterbrechung
+- korrektur
+- tests

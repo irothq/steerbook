@@ -1,0 +1,48 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0017
+art: aufgabe
+titel: Doppelte Ergebnisse nach Fortsetzen zählen einmal
+beschreibung: 'Gleiche tool_use_id zweimal: eine Ablehnung, ein Testlauf; abgelehnter Test zählt nicht
+  als Testlauf.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0017.jsonl
+  sha256: 3a2550e42c084bfa57e85dea7554f6b0b68db53e754ed081c608f12e38e4ae78
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 1
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 1
+  outcome.commits:
+    exakt: 0
+  outcome.test_runs:
+    exakt: 1
+  outcome.test_runs_ok:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- robust
+- ablehnung
+- tests

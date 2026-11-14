@@ -1,0 +1,73 @@
+{
+  "active_seconds": 85,
+  "agent": {
+    "files_written": 0,
+    "policy_blocks": 0,
+    "subagent_calls": 0,
+    "tool_calls": 8,
+    "turns": 9
+  },
+  "attestation": "self+reproducible",
+  "ended": "2026-11-06T09:01:25Z",
+  "extractor": {
+    "name": "steerbook-extract",
+    "reader": "claude-code-jsonl/1",
+    "ruleset_sha256": "9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+    "version": "0.1.0"
+  },
+  "heuristic": [
+    "human.corrections",
+    "human.external_edits",
+    "outcome.commits",
+    "outcome.test_runs",
+    "outcome.test_runs_ok"
+  ],
+  "human": {
+    "approvals": 0,
+    "corrections": 0,
+    "external_edits": 0,
+    "interruptions": 0,
+    "interventions": 0,
+    "prompts": 1,
+    "rejections": 0,
+    "takeovers": 0
+  },
+  "id": "urn:steerbook:record:b33d270f3b8f647564cc11681213231f",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "other_prompts": {
+    "peer": 0,
+    "scheduled": 0,
+    "sdk": 0,
+    "system": 0,
+    "task_notification": 0,
+    "unknown": 0
+  },
+  "outcome": {
+    "commits": 2,
+    "test_runs": 3,
+    "test_runs_ok": 2
+  },
+  "project_ref": "9eea88e5c55eb876eb35513657734bb2",
+  "proof": {
+    "jws": "eyJhbGciOiJSUzI1NiIsImtpZCI6ImRpZDpqd2s6ZXlKbElqb2lRVkZCUWlJc0ltdDBlU0k2SWxKVFFTSXNJbTRpT2lKNVQyMUhPRTFzTmxGcUxYSm9WR2N4YlV0TFpUUlljREExZDJKQ1RUUlNXbXBVWVdSak0yc3hjMVZwT1hrdGIwUk1VMDlKWm1kT2RuQkpjM0ZITVZkU05raE1OV2xZV0RaQ09EQnZVWFpXUW1SNGMxOUNRMDF6TFZGcmRTMU1jREJ5YkRZNWVtUmlTWGxwTlZjM1QweHBlVzlOU0V4RmRFaERTRUZTZVRJeGNYWnVPVGx4VFhRek9FRXdjR3hsUmtZME1tWXRUVzVOTmtOS2N6SmZRbnBzUTBwSVdXWkxSbTFFVEdGeVZtVjBVVGhLV2pRelVTMUxNRWxQYTJSTmIwZHVjRk5UVEhOcldVbG9TMVpPYkUxaVdEZGtjVVJzWlRNelluVlZPR1pYTFVoSlExVnVUMWRWYUROdVFUTnZUSGRoYUZOd2JuRm9OVmRaVHkxbGVFNXBUMFZ1U1ZkNmMwdG9NazlNVUZKbGFVWkxObkZFTjJsdWIyUXpSRk5DUjBKQ1VIcHJTMWc0TmpaVlFWOXFTR2h5WDNaWFJUaFpaWFJSVlhoZlkyUnhPSEYxUmt0MFYwcHJhbFJ0VUZCdlEyMUNYMGcwWjNjaWZRIzAifQ..BbYgBNAHoQ0h6AQaV4oKrsx8BbH88Wwr4eELAsnd5RNJ_HzHx6SaNkvL9KsBEJkDWSgf39qoTjw6dJxEkS62-JrZKf5D8yoDRxxmPvkcwkYSV79_PGWHc7gJo37NUplQlIIIwZICd_mTMkK6AViaMn3fVAZhhv7ocDr33ZTE0S5LO1c6y1fA3SE0H8g_3QrB4wA8rJngMLX29t3UTK-43NS8EQ8KRz4Goa1keb7ccoBHGsNJF-EKVPoWtjqDIOk7zIp4Kgfw_xyuL40TigalfOGZM40JxeShsV4Km3Pc_qxhDwWgPll65ERU3C4xrgLNy5JHQemaVtqKzAfHZPjMYQ",
+    "kid": "did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJ5T21HOE1sNlFqLXJoVGcxbUtLZTRYcDA1d2JCTTRSWmpUYWRjM2sxc1VpOXktb0RMU09JZmdOdnBJc3FHMVdSNkhMNWlYWDZCODBvUXZWQmR4c19CQ01zLVFrdS1McDBybDY5emRiSXlpNVc3T0xpeW9NSExFdEhDSEFSeTIxcXZuOTlxTXQzOEEwcGxlRkY0MmYtTW5NNkNKczJfQnpsQ0pIWWZLRm1ETGFyVmV0UThKWjQzUS1LMElPa2RNb0ducFNTTHNrWUloS1ZObE1iWDdkcURsZTMzYnVVOGZXLUhJQ1VuT1dVaDNuQTNvTHdhaFNwbnFoNVdZTy1leE5pT0VuSVd6c0toMk9MUFJlaUZLNnFEN2lub2QzRFNCR0JCUHprS1g4NjZVQV9qSGhyX3ZXRThZZXRRVXhfY2RxOHF1Rkt0V0pralRtUFBvQ21CX0g0Z3cifQ#0",
+    "type": "steerbook/jws-detached/v1"
+  },
+  "schema": "steerbook/record/v0.1",
+  "session_ref": "29695b5e142ac4f08d7686306936bf9a",
+  "started": "2026-11-06T09:00:00Z",
+  "tool": {
+    "entrypoint": "claude-desktop",
+    "name": "claude-code",
+    "version": "2.1.257"
+  },
+  "transcript": {
+    "bytes": 10049,
+    "invalid_lines": 0,
+    "lines": 18,
+    "partial": false,
+    "sha256": "0c502e2d89c85f425f879804e031e27bea21aca7b353d08ad88a744ee3b221b5"
+  }
+}

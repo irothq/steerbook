@@ -1,0 +1,13 @@
+{
+  "schema": "steerbook/struktur/v0.1",
+  "hinweis": "Werte der Felder, von denen die Zählung abhängt. Ein unbekannter Wert in einem 'kritisch'-Feld heißt: das Protokollformat hat sich geändert, die Zählung kann falsch sein. Stand: Struktur-Zählung echter Protokolle 2.1.x am 06.11.2026; «coordinator» ergänzt am 12.11.2026 (gesehen in 2.1.266–2.1.309, immer mit isMeta).",
+  "kritisch": {
+    "user.turnOrigin": ["human", "peer", "task_notification", "system", "sdk", "scheduled"],
+    "user.origin.kind": ["human", "peer", "task-notification", "coordinator"],
+    "user.toolDenialKind": ["automode-blocked", "automode-unavailable", "permission-rule", "user-rejected", "cancelled"],
+    "user.permissionDecision.source": ["config", "user_permanent", "user_temporary", "hook"],
+    "user.permissionDecision.decision": ["accept", "reject"],
+    "attachment.queued_command.origin.kind": ["human", "peer", "task-notification", "coordinator"]
+  },
+  "beobachtet": ["type", "attachment.type", "system.subtype"]
+}

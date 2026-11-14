@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pruefstand:schema:korpus:v1",
+  "title": "Prüfstand-Korpus v1 (korpus.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "version", "titel", "sprache", "lizenz", "kriterium"],
+  "properties": {
+    "schema": {"const": "pruefstand/korpus/v1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "version": {"type": "string", "pattern": "^[0-9]{4}\\.(0[1-9]|1[0-2])(\\.[0-9]+)?$"},
+    "titel": {"type": "string", "minLength": 3},
+    "beschreibung": {"type": "string"},
+    "sprache": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"},
+    "lizenz": {"type": "string", "minLength": 2},
+    "herausgeber": {"type": "string"},
+    "eingabe_schema": {"type": "object"},
+    "ausgabe_schema": {"type": "object"},
+    "max_dateigroesse": {"type": "integer", "minimum": 1},
+    "kriterium": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["art"],
+          "properties": {"art": {"const": "alle"}}
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["art", "mindestens"],
+          "properties": {
+            "art": {"const": "anteil"},
+            "mindestens": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["art", "feld", "klassen"],
+          "properties": {
+            "art": {"const": "klassen"},
+            "feld": {"type": "string", "minLength": 1},
+            "mindestens": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "klassen": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "min_treffer": {"type": "number", "minimum": 0, "maximum": 1},
+                  "max_fehlalarm": {"type": "number", "minimum": 0, "maximum": 1}
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

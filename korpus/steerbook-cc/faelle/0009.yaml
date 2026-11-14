@@ -1,0 +1,41 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0009
+art: aufgabe
+titel: Sperre durch Richtlinie ist keine Ablehnung der Person
+beschreibung: automode-blocked zählt als policy_blocks; der nächste Auftrag ist keine Korrektur.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0009.jsonl
+  sha256: 9ca0978289b940241ae39d0d47977e4161c94bed3774898cea7c012812d7d80b
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.policy_blocks:
+    exakt: 1
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- richtlinie

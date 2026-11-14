@@ -1,0 +1,323 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+  ],
+  "credentialSchema": [
+    {
+      "id": "https://purl.imsglobal.org/spec/ob/v3p0/schema/json/ob_v3p0_achievementcredential_schema.json",
+      "type": "1EdTechJsonSchemaValidator2019"
+    }
+  ],
+  "credentialSubject": {
+    "achievement": {
+      "achievementType": "ext:Steerbook",
+      "criteria": {
+        "id": "urn:steerbook:regeln:kennzahlen-v0.1:6aa2a024ca16ba2d3e86d8a622413a1c",
+        "narrative": "Zusammenfassung selbst signierter Steerbook-Sitzungsnachweise (steerbook/record/v0.1). Formeln: sitzungen = Anzahl Sitzungsnachweise; je session_ref zählt der mit den meisten Zeilen; aktive_stunden = Summe active_seconds / 3600, eine Nachkommastelle, kaufmännisch gerundet; auftraege = Summe human.prompts; eingriffe = Summe human.interventions; unterbrechungen = Summe human.interruptions; ablehnungen = Summe human.rejections; korrekturen = Summe human.corrections; uebernahmen = Summe human.takeovers; werkzeugaufrufe = Summe agent.tool_calls; testlaeufe = Summe outcome.test_runs; commits = Summe outcome.commits; korrekturquote = korrekturen / auftraege × 100, eine Nachkommastelle; 0.0 ohne Aufträge; ablehnungsquote = ablehnungen / werkzeugaufrufe × 100, eine Nachkommastelle; 0.0 ohne Aufrufe; eingriffe_je_stunde = eingriffe × 3600 / Summe active_seconds, eine Nachkommastelle; 0.0 ohne aktive Zeit; werkzeuge = Anzahl verschiedener tool.name; modelle = Anzahl verschiedener Einträge in models. Selbst ausgestellt; die Zahlen sind aus den Sitzungsprotokollen reproduzierbar, nicht von Dritten bestätigt. Keine Zertifizierung."
+      },
+      "description": "Wie viel die Person in Sitzungen mit KI-Agenten selbst entschieden, abgelehnt, unterbrochen und korrigiert hat. Selbst ausgestellt. Die Zahlen sind aus den Sitzungsprotokollen der Person reproduzierbar, aber nicht von Dritten bestätigt. Keine Zertifizierung, kein Nachweis nach Art. 14 KI-VO.",
+      "id": "urn:steerbook:achievement:Steerbook:v0.1",
+      "inLanguage": "de",
+      "name": "Steerbook: Mitarbeit in Agentensitzungen",
+      "resultDescription": [
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#sitzungen",
+          "name": "Sitzungen",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#aktive_stunden",
+          "name": "Aktive Stunden",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#auftraege",
+          "name": "Aufträge der Person",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#eingriffe",
+          "name": "Eingriffe mitten im Zug",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#unterbrechungen",
+          "name": "Unterbrechungen",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#ablehnungen",
+          "name": "Abgelehnte Werkzeugaufrufe",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#korrekturen",
+          "name": "Korrekturen",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#uebernahmen",
+          "name": "Übernahmen (Vorschlag vor Annahme geändert)",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#werkzeugaufrufe",
+          "name": "Werkzeugaufrufe des Agenten",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#testlaeufe",
+          "name": "Testläufe",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#commits",
+          "name": "Commits",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#korrekturquote",
+          "name": "Korrekturquote",
+          "resultType": "Percent",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#ablehnungsquote",
+          "name": "Ablehnungsquote",
+          "resultType": "Percent",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#eingriffe_je_stunde",
+          "name": "Eingriffe je aktive Stunde",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#werkzeuge",
+          "name": "Verschiedene Agentenwerkzeuge",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Steerbook:v0.1#modelle",
+          "name": "Verschiedene Modelle",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        }
+      ],
+      "type": [
+        "Achievement"
+      ]
+    },
+    "activityEndDate": "2026-11-06T09:01:25Z",
+    "activityStartDate": "2026-11-06T09:00:00Z",
+    "id": "did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJ5T21HOE1sNlFqLXJoVGcxbUtLZTRYcDA1d2JCTTRSWmpUYWRjM2sxc1VpOXktb0RMU09JZmdOdnBJc3FHMVdSNkhMNWlYWDZCODBvUXZWQmR4c19CQ01zLVFrdS1McDBybDY5emRiSXlpNVc3T0xpeW9NSExFdEhDSEFSeTIxcXZuOTlxTXQzOEEwcGxlRkY0MmYtTW5NNkNKczJfQnpsQ0pIWWZLRm1ETGFyVmV0UThKWjQzUS1LMElPa2RNb0ducFNTTHNrWUloS1ZObE1iWDdkcURsZTMzYnVVOGZXLUhJQ1VuT1dVaDNuQTNvTHdhaFNwbnFoNVdZTy1leE5pT0VuSVd6c0toMk9MUFJlaUZLNnFEN2lub2QzRFNCR0JCUHprS1g4NjZVQV9qSGhyX3ZXRThZZXRRVXhfY2RxOHF1Rkt0V0pralRtUFBvQ21CX0g0Z3cifQ",
+    "result": [
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#sitzungen",
+        "type": [
+          "Result"
+        ],
+        "value": "3"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#aktive_stunden",
+        "type": [
+          "Result"
+        ],
+        "value": "0.0"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#auftraege",
+        "type": [
+          "Result"
+        ],
+        "value": "5"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#eingriffe",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#unterbrechungen",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#ablehnungen",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#korrekturen",
+        "type": [
+          "Result"
+        ],
+        "value": "2"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#uebernahmen",
+        "type": [
+          "Result"
+        ],
+        "value": "0"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#werkzeugaufrufe",
+        "type": [
+          "Result"
+        ],
+        "value": "12"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#testlaeufe",
+        "type": [
+          "Result"
+        ],
+        "value": "4"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#commits",
+        "type": [
+          "Result"
+        ],
+        "value": "2"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#werkzeuge",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#modelle",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#korrekturquote",
+        "type": [
+          "Result"
+        ],
+        "value": "40.0"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#ablehnungsquote",
+        "type": [
+          "Result"
+        ],
+        "value": "8.3"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Steerbook:v0.1#eingriffe_je_stunde",
+        "type": [
+          "Result"
+        ],
+        "value": "24.0"
+      }
+    ],
+    "type": [
+      "AchievementSubject"
+    ]
+  },
+  "description": "Selbst ausgestellt. Die Zahlen sind aus den Sitzungsprotokollen der Person reproduzierbar, aber nicht von Dritten bestätigt. Keine Zertifizierung, kein Nachweis nach Art. 14 KI-VO.",
+  "evidence": [
+    {
+      "description": "transcript.sha256 0c502e2d89c85f425f879804e031e27bea21aca7b353d08ad88a744ee3b221b5; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:b33d270f3b8f647564cc11681213231f",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 42bde7ac9307ce37d359a47f446d822a9047bd1661e6f7c6f11bb1ebfd7aefbd; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:d2eba39f989289dd035cb65985f88240",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:f99bb4d154209478e17917ef75f5fa06",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    }
+  ],
+  "id": "urn:uuid:d1ec7f47-f290-43e1-ba00-0dcfc06a5afc",
+  "issuer": {
+    "id": "did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJ5T21HOE1sNlFqLXJoVGcxbUtLZTRYcDA1d2JCTTRSWmpUYWRjM2sxc1VpOXktb0RMU09JZmdOdnBJc3FHMVdSNkhMNWlYWDZCODBvUXZWQmR4c19CQ01zLVFrdS1McDBybDY5emRiSXlpNVc3T0xpeW9NSExFdEhDSEFSeTIxcXZuOTlxTXQzOEEwcGxlRkY0MmYtTW5NNkNKczJfQnpsQ0pIWWZLRm1ETGFyVmV0UThKWjQzUS1LMElPa2RNb0ducFNTTHNrWUloS1ZObE1iWDdkcURsZTMzYnVVOGZXLUhJQ1VuT1dVaDNuQTNvTHdhaFNwbnFoNVdZTy1leE5pT0VuSVd6c0toMk9MUFJlaUZLNnFEN2lub2QzRFNCR0JCUHprS1g4NjZVQV9qSGhyX3ZXRThZZXRRVXhfY2RxOHF1Rkt0V0pralRtUFBvQ21CX0g0Z3cifQ",
+    "name": "Steerbook (selbst ausgestellt)",
+    "type": [
+      "Profile"
+    ]
+  },
+  "name": "Steerbook 2026-11-06 bis 2026-11-06",
+  "type": [
+    "VerifiableCredential",
+    "OpenBadgeCredential"
+  ],
+  "validFrom": "2026-11-12T12:00:00Z",
+  "validUntil": "2027-11-12T12:00:00Z"
+}

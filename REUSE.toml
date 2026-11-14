@@ -1,0 +1,51 @@
+version = 1
+
+# Code: Apache-2.0 (SPDX header in every Python file). Specification, schema, rule sets,
+# corpus and examples: CC-BY-4.0. Copied Conformbench schemas: CC0-1.0.
+
+[[annotations]]
+path = [
+  "docs/SPEC.md",
+  "web/PALABRAS.md",
+  "src/steerbook/schema/**",
+  "src/steerbook/regeln/**",
+  "korpus/**",
+  "beispiele/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "tests/daten/pruefstand/*.schema.json"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [
+  "src/steerbook/web/**",
+  "pyproject.toml",
+  ".gitignore",
+  ".gitattributes",
+  "REUSE.toml",
+  "tests/daten/**/HERKUNFT.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "README.md",
+  "docs/CURSOR.md", "docs/HOOK.md", "docs/PRUEBAS.md", "docs/STRUKTUR.md", "docs/TRAILER.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["web/README.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 irot"
+SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,39 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0020
+art: aufgabe
+titel: Ablehnung als Liste von Textblöcken
+beschreibung: 'tool_result.content als Liste: der Ablehnungstext wird auch dort erkannt.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0020.jsonl
+  sha256: f3098a125944ad05961c8c6fb9e48738e9002e51ebf0dd7cb293ae1adb2363ad
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 1
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- ablehnung

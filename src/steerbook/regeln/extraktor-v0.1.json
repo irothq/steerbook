@@ -1,0 +1,27 @@
+{
+  "schema": "steerbook/regelwerk-extraktor/v0.1",
+  "reader": "claude-code-jsonl/1",
+  "pause_sekunden": 600,
+  "schreibwerkzeuge": ["Write", "Edit", "MultiEdit", "NotebookEdit"],
+  "unteragent_werkzeuge": ["Task", "Agent"],
+  "shell_werkzeuge": ["Bash"],
+  "commit_muster": "(^|[;&|(\\s])git(\\s+-C\\s+\\S+)?\\s+commit(\\s|$)",
+  "test_muster": "(^|[;&|(\\s/])(pytest|jest|vitest|phpunit|rspec)(\\s|$)|(npm|pnpm|yarn)\\s+(run\\s+)?test(\\s|$)|(go|cargo|mvn|gradle)\\s+test(\\s|$)|-m\\s+pytest(\\s|$)",
+  "unterbrechung_praefix": "[Request interrupted by user",
+  "ablehnung_praefix": "The user doesn't want to proceed with this tool use",
+  "menschliche_ablehnung": ["user-rejected"],
+  "richtlinien_sperren": ["automode-blocked", "automode-unavailable", "permission-rule"],
+  "nicht_ausgefuehrt": ["cancelled"],
+  "menschliche_quellen": ["user_permanent", "user_temporary"],
+  "herkunft": {
+    "human": "human",
+    "peer": "peer",
+    "task_notification": "task_notification",
+    "task-notification": "task_notification",
+    "scheduled": "scheduled",
+    "system": "system",
+    "sdk": "sdk",
+    "coordinator": "system"
+  },
+  "ohne_modell": ["<synthetic>"]
+}

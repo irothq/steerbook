@@ -1,0 +1,43 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0016
+art: aufgabe
+titel: Abgeschnittene letzte Zeile
+beschreibung: Eine nicht lesbare Zeile wird gezählt, der Rest bleibt gültig.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0016.jsonl
+  sha256: 80834f58a5336fbb0b3ad45e50c87e383628010719907b59d5a82911da31125a
+erwartet:
+  transcript.invalid_lines:
+    exakt: 1
+  transcript.lines:
+    exakt: 3
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- robust

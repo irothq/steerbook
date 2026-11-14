@@ -1,0 +1,356 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+  ],
+  "credentialSchema": [
+    {
+      "id": "https://purl.imsglobal.org/spec/ob/v3p0/schema/json/ob_v3p0_achievementcredential_schema.json",
+      "type": "1EdTechJsonSchemaValidator2019"
+    }
+  ],
+  "credentialSubject": {
+    "achievement": {
+      "achievementType": "ext:Aufsichtsnachweis",
+      "criteria": {
+        "id": "urn:steerbook:regeln:aufsicht-v0.1:5b3d1c70a55b0ac32c72407404a354be",
+        "narrative": "Regelwerk steerbook/regelwerk-aufsicht/v0.1, Zeitraum 365 Tage vor Ausstellung. Messgrößen: sitzungen = Anzahl Sitzungsnachweise im Zeitraum (je session_ref der längste); tage = Anzahl verschiedener Kalendertage (UTC) mit Sitzungsbeginn; aktive_stunden = Summe active_seconds / 3600; auftraege = Summe human.prompts; eingriffe = Summe human.interventions + human.rejections + human.takeovers; eingriffsquote = eingriffe / auftraege × 100 (Prozent); modelle = Anzahl verschiedener Modelle. Mindestwerte: Stufe 1: sitzungen ≥ 20, tage ≥ 5, aktive_stunden ≥ 10, auftraege ≥ 100, eingriffe ≥ 10, eingriffsquote_promille ≥ 20, modelle ≥ 1; Stufe 2: sitzungen ≥ 100, tage ≥ 20, aktive_stunden ≥ 50, auftraege ≥ 500, eingriffe ≥ 50, eingriffsquote_promille ≥ 20, modelle ≥ 1; Stufe 3: sitzungen ≥ 300, tage ≥ 60, aktive_stunden ≥ 200, auftraege ≥ 2000, eingriffe ≥ 200, eingriffsquote_promille ≥ 20, modelle ≥ 2. Abgeleitet nach diesen öffentlichen Regeln aus selbst signierten Steerbook-Sitzungsnachweisen. Keine Prüfung, kein Kurs, keine Zertifizierung, keine Erlaubnis und kein Nachweis nach Art. 14 oder Art. 26 KI-VO. Sagt nur: in diesem Umfang hat die Person KI-Agenten nachweisbar beaufsichtigt (unterbrochen, eingegriffen, abgelehnt, übernommen). Schwellen sind ein Entwurf und nicht an echten Daten geeicht."
+      },
+      "description": "In welchem Umfang die Person KI-Agenten nachweisbar beaufsichtigt hat, abgeleitet aus ihrem Steerbook. Selbst ausgestellt. Die Zahlen sind aus den Sitzungsprotokollen der Person reproduzierbar, aber nicht von Dritten bestätigt. Keine Zertifizierung, kein Nachweis nach Art. 14 KI-VO.",
+      "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1",
+      "inLanguage": "de",
+      "name": "Aufsicht Stufe 1",
+      "resultDescription": [
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#stufe",
+          "name": "Stufe",
+          "resultType": "PerformanceLevel",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#sitzungen",
+          "name": "Sitzungen im Zeitraum",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#tage",
+          "name": "Verschiedene Tage",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#aktive_stunden",
+          "name": "Aktive Stunden",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#auftraege",
+          "name": "Aufträge der Person",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#eingriffe",
+          "name": "Eingriffe (unterbrochen, eingegriffen, abgelehnt, übernommen)",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#eingriffsquote",
+          "name": "Eingriffe je 100 Aufträge",
+          "resultType": "Percent",
+          "type": [
+            "ResultDescription"
+          ]
+        },
+        {
+          "id": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#modelle",
+          "name": "Verschiedene Modelle",
+          "resultType": "RawScore",
+          "type": [
+            "ResultDescription"
+          ]
+        }
+      ],
+      "type": [
+        "Achievement"
+      ]
+    },
+    "activityEndDate": "2026-09-05T08:49:00Z",
+    "activityStartDate": "2026-09-01T08:00:00Z",
+    "id": "did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJ5T21HOE1sNlFqLXJoVGcxbUtLZTRYcDA1d2JCTTRSWmpUYWRjM2sxc1VpOXktb0RMU09JZmdOdnBJc3FHMVdSNkhMNWlYWDZCODBvUXZWQmR4c19CQ01zLVFrdS1McDBybDY5emRiSXlpNVc3T0xpeW9NSExFdEhDSEFSeTIxcXZuOTlxTXQzOEEwcGxlRkY0MmYtTW5NNkNKczJfQnpsQ0pIWWZLRm1ETGFyVmV0UThKWjQzUS1LMElPa2RNb0ducFNTTHNrWUloS1ZObE1iWDdkcURsZTMzYnVVOGZXLUhJQ1VuT1dVaDNuQTNvTHdhaFNwbnFoNVdZTy1leE5pT0VuSVd6c0toMk9MUFJlaUZLNnFEN2lub2QzRFNCR0JCUHprS1g4NjZVQV9qSGhyX3ZXRThZZXRRVXhfY2RxOHF1Rkt0V0pralRtUFBvQ21CX0g0Z3cifQ",
+    "result": [
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#stufe",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#sitzungen",
+        "type": [
+          "Result"
+        ],
+        "value": "20"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#tage",
+        "type": [
+          "Result"
+        ],
+        "value": "5"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#aktive_stunden",
+        "type": [
+          "Result"
+        ],
+        "value": "10.0"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#auftraege",
+        "type": [
+          "Result"
+        ],
+        "value": "100"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#eingriffe",
+        "type": [
+          "Result"
+        ],
+        "value": "10"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#eingriffsquote",
+        "type": [
+          "Result"
+        ],
+        "value": "10.0"
+      },
+      {
+        "resultDescription": "urn:steerbook:achievement:Aufsichtsnachweis:v0.1#modelle",
+        "type": [
+          "Result"
+        ],
+        "value": "1"
+      }
+    ],
+    "type": [
+      "AchievementSubject"
+    ]
+  },
+  "description": "Selbst ausgestellt. Die Zahlen sind aus den Sitzungsprotokollen der Person reproduzierbar, aber nicht von Dritten bestätigt. Keine Zertifizierung, kein Nachweis nach Art. 14 KI-VO.",
+  "evidence": [
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:f40ece002774b4edf91db7261da4b93e",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:cd5225e529e439d5b19affe7659edd1d",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:ad3214622152eb5b9201bca4037b209b",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:586e89ca32bc29b11ab8cd1198950f36",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:39906fe745b2c8bbbbd780f3724745c5",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:8c03614405e6370fb48e81de0b50e4e5",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:34a0f44e7a1d755aee3a3404ad21b3fa",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:0bf67ae5be66919126bafddcdbbe4f20",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:43cf429e5da869f360d62b741b93f9de",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:230e4217a1c575dddeb7a784f8f484ed",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:a1b55704e63c67780c4177da58783c6f",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:a75242f554d2f9897f4d4d201484593d",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:f6666be2b811e075237fbde9fecf4e3e",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:d55900243c12b17e5e20682c1cd7477a",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:7b7a236c9afe294d88bcf3b7b6e8003b",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:80527b5b01e967afd57d19ef4b53296f",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:3f18321f65bb77cb655ea056a92b0e63",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:8c0fd4263adb240ebe1c3ff9c0c47441",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:3ab2cb4163c547107e0d83c32dfb71b5",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    },
+    {
+      "description": "transcript.sha256 2fe527a5e91facd6dd12ba945c6ea0841d4b346f480a2cc9e313f76e939e1158; ruleset 9830d054628e3dd94d14d906907527c0625820bd26fc85a13b02f1e746747ebd",
+      "genre": "steerbook/record/v0.1",
+      "id": "urn:steerbook:record:5a303784d581b7e76d3926ef64cb9320",
+      "name": "Steerbook-Sitzungsnachweis",
+      "type": [
+        "Evidence"
+      ]
+    }
+  ],
+  "id": "urn:uuid:2cdf9bed-b44f-4c1b-8cdf-55c7c72cd29b",
+  "issuer": {
+    "id": "did:jwk:eyJlIjoiQVFBQiIsImt0eSI6IlJTQSIsIm4iOiJ5T21HOE1sNlFqLXJoVGcxbUtLZTRYcDA1d2JCTTRSWmpUYWRjM2sxc1VpOXktb0RMU09JZmdOdnBJc3FHMVdSNkhMNWlYWDZCODBvUXZWQmR4c19CQ01zLVFrdS1McDBybDY5emRiSXlpNVc3T0xpeW9NSExFdEhDSEFSeTIxcXZuOTlxTXQzOEEwcGxlRkY0MmYtTW5NNkNKczJfQnpsQ0pIWWZLRm1ETGFyVmV0UThKWjQzUS1LMElPa2RNb0ducFNTTHNrWUloS1ZObE1iWDdkcURsZTMzYnVVOGZXLUhJQ1VuT1dVaDNuQTNvTHdhaFNwbnFoNVdZTy1leE5pT0VuSVd6c0toMk9MUFJlaUZLNnFEN2lub2QzRFNCR0JCUHprS1g4NjZVQV9qSGhyX3ZXRThZZXRRVXhfY2RxOHF1Rkt0V0pralRtUFBvQ21CX0g0Z3cifQ",
+    "name": "Steerbook (selbst ausgestellt)",
+    "type": [
+      "Profile"
+    ]
+  },
+  "name": "Aufsicht Stufe 1 (2026-09-01 bis 2026-09-05)",
+  "type": [
+    "VerifiableCredential",
+    "OpenBadgeCredential"
+  ],
+  "validFrom": "2026-11-12T12:00:00Z",
+  "validUntil": "2027-11-12T12:00:00Z"
+}

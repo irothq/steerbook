@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="irot">
+<title>Steerbook prüfen</title>
+<style>
+:root {
+  --grund: #f7f7f5; --flaeche: #ffffff; --text: #1d1d1b; --leise: #5f5f5a; --linie: #dcdcd6;
+  --ok: #1f7a3d; --ok-grund: #e6f4ea; --warn: #8a5a00; --warn-grund: #fff4d6;
+  --fehler: #b3261e; --fehler-grund: #fde8e6; --akzent: #1d1d1b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grund: #161615; --flaeche: #20201e; --text: #ecece8; --leise: #a5a59f; --linie: #3a3a36;
+    --ok: #7fd197; --ok-grund: #173322; --warn: #f0c46b; --warn-grund: #3a2e10;
+    --fehler: #ff8a80; --fehler-grund: #3d1a17; --akzent: #ecece8;
+  }
+}
+:root[data-theme="dark"] {
+  --grund: #161615; --flaeche: #20201e; --text: #ecece8; --leise: #a5a59f; --linie: #3a3a36;
+  --ok: #7fd197; --ok-grund: #173322; --warn: #f0c46b; --warn-grund: #3a2e10;
+  --fehler: #ff8a80; --fehler-grund: #3d1a17; --akzent: #ecece8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--grund); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--linie);
+  background: var(--flaeche); color: var(--text); }
+.unter { color: var(--leise); margin: 0 0 24px; }
+.karte {
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 10px;
+  padding: 16px; margin-bottom: 16px;
+}
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea {
+  width: 100%; min-height: 120px; resize: vertical; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--linie); background: var(--grund); color: var(--text);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all;
+}
+.zeile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+input[type=file] { max-width: 100%; color: var(--leise); }
+button {
+  appearance: none; border: 0; border-radius: 8px; padding: 10px 18px; font: inherit;
+  font-weight: 600; background: var(--akzent); color: var(--grund); cursor: pointer;
+}
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--warn); outline-offset: 2px; }
+.urteil { font-size: 1.3rem; font-weight: 700; padding: 10px 14px; border-radius: 8px; }
+.urteil.ok { background: var(--ok-grund); color: var(--ok); }
+.urteil.warnung { background: var(--warn-grund); color: var(--warn); }
+.urteil.fehler { background: var(--fehler-grund); color: var(--fehler); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 14px 0 0; }
+dt { color: var(--leise); }
+dd { margin: 0; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+td { padding: 6px 4px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+td.wert { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+ul.befunde { list-style: none; padding: 0; margin: 8px 0 0; }
+ul.befunde li { padding: 6px 0; border-bottom: 1px solid var(--linie); }
+.marke { display: inline-block; min-width: 4.8em; font-size: .8rem; font-weight: 700; }
+.marke.ok { color: var(--ok); } .marke.warnung { color: var(--warn); }
+.marke.fehler { color: var(--fehler); }
+h2 { font-size: 1.05rem; margin: 18px 0 4px; }
+.hinweis { color: var(--leise); font-size: .9rem; }
+footer { color: var(--leise); font-size: .85rem; margin-top: 32px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kopf">
+    <h1 data-i="h1">Steerbook prüfen</h1>
+    <select id="sprache" data-aria="sprache" aria-label="Sprache / Language">
+      <option value="en">English</option><option value="de">Deutsch</option>
+      <option value="es">Español</option><option value="fr">Français</option>
+    </select>
+  </div>
+  <p class="unter" data-i="lead">Prüft einen Steerbook- oder Aufsichtsnachweis (Open Badges 3.0, VC-JWT). Diese
+    Seite sendet nichts: alles geschieht in Ihrem Browser.</p>
+
+  <section class="karte">
+    <label for="jwt" data-i="label_jwt">Nachweis (Inhalt der Datei .jwt)</label>
+    <textarea id="jwt" spellcheck="false" placeholder="eyJhbGciOiJSUzI1NiIs…"></textarea>
+    <div class="zeile">
+      <input type="file" id="datei" accept=".jwt,.jws,.txt" data-aria="aria_datei"
+        aria-label="Nachweis als Datei laden">
+    </div>
+    <div class="zeile">
+      <label for="status" style="margin:0;font-weight:400" data-i="label_status">Statusliste (optional, für Widerruf):</label>
+      <input type="file" id="status" accept=".jwt,.jws,.txt">
+    </div>
+    <div class="zeile"><button id="pruefen" type="button" data-i="btn">Prüfen</button></div>
+  </section>
+
+  <section class="karte" id="ergebnis" hidden aria-live="polite">
+    <div id="urteil" class="urteil"></div>
+    <dl id="eckdaten"></dl>
+    <h2 data-i="h_zahlen">Zahlen</h2>
+    <table id="werte"><tbody></tbody></table>
+    <h2 data-i="h_schritte">Prüfschritte</h2>
+    <ul class="befunde" id="befunde"></ul>
+    <p class="hinweis"><span data-i="hinweis">Nachzählen aus den Sitzungsprotokollen:</span>
+      <code>steerbook pruefen nachweis.jwt --records … --protokolle …</code></p>
+  </section>
+
+  <footer data-i="footer">Ein Produkt von irot · © 2026 irot</footer>
+</main>
+
+<script>
+// <pruefkern> — dieselben Prüfungen wie steerbook/pruefen.py (Test: tests/test_pruefer_html.py)
+const REGELWERKE = /*REGELWERKE*/{};
+const CLAIMS = ["iss", "jti", "nbf", "exp", "sub"];
+const VC2 = "https://www.w3.org/ns/credentials/v2";
+const MAX_ZEICHEN = /*MAX_ZEICHEN*/0;
+
+const B64ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function b64urlBytes(s) {
+  // streng wie in Python (steerbook.kanon): nur das Alphabet, keine Auffüllung, Restbits null
+  if (typeof s !== "string" || !/^[A-Za-z0-9_-]*$/.test(s) || s.length % 4 === 1) throw new Error("kein base64url");
+  const rest = B64ABC.indexOf(s.slice(-1));
+  if ((s.length % 4 === 2 && (rest & 15)) || (s.length % 4 === 3 && (rest & 3))) throw new Error("kein base64url");
+  const t = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4);
+  const bin = atob(t);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+const b64urlJson = (s) => JSON.parse(new TextDecoder().decode(b64urlBytes(s)));
+
+function zeit(text) {
+  if (typeof text !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(text)) return null;
+  const t = Date.parse(text);
+  // wie strptime: nur echte Kalenderdaten (kein 30. Februar)
+  return Number.isNaN(t) || new Date(t).toISOString().slice(0, 19) + "Z" !== text ? null : t;
+}
+
+async function kompaktPruefen(jws) {
+  const teile = String(jws).trim().split(".");
+  if (teile.length !== 3 || !teile[1]) throw new Error("kein kompaktes JWS");
+  let kopf, nutzlast, sig;
+  try { kopf = b64urlJson(teile[0]); sig = b64urlBytes(teile[2]); }
+  catch (e) { throw new Error("JWS nicht lesbar"); }
+  if (!kopf || typeof kopf !== "object" || Object.keys(kopf).some((k) => !["alg", "kid", "typ"].includes(k)))
+    throw new Error("unerlaubte Kopfzeile");
+  if (kopf.alg !== "RS256") throw new Error(`Verfahren ${JSON.stringify(kopf.alg)} nicht erlaubt`);
+  if ("typ" in kopf && kopf.typ !== "JWT") throw new Error("typ muss JWT sein");
+  const [did, frag] = String(kopf.kid || "").split("#");
+  if (!did.startsWith("did:jwk:") || !["", "0", undefined].includes(frag)) throw new Error("kid ist kein did:jwk");
+  let jwk;
+  try { jwk = b64urlJson(did.slice(8)); } catch (e) { throw new Error("did:jwk nicht lesbar"); }
+  if (!jwk || "d" in jwk || jwk.kty !== "RSA") throw new Error("did:jwk enthält keinen öffentlichen RSA-Schlüssel");
+  if (b64urlBytes(jwk.n).length * 8 < 2048) throw new Error("Schlüssel kürzer als 2048 Bit");
+  if (!globalThis.crypto || !globalThis.crypto.subtle)
+    throw new Error("Signatur hier nicht prüfbar: der Browser erlaubt WebCrypto nur auf https:// oder als lokale Datei");
+  const schluessel = await crypto.subtle.importKey("jwk", {kty: "RSA", n: jwk.n, e: jwk.e, ext: true},
+    {name: "RSASSA-PKCS1-v1_5", hash: "SHA-256"}, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", schluessel, sig,
+    new TextEncoder().encode(teile[0] + "." + teile[1]));
+  if (!ok) throw new Error("Signatur falsch");
+  try { nutzlast = b64urlJson(teile[1]); } catch (e) { throw new Error("Nutzlast nicht lesbar"); }
+  return [kopf, nutzlast];
+}
+
+async function bitGesetzt(encodedList, index) {
+  if (!encodedList.startsWith("u")) throw new Error("encodedList ist nicht Multibase base64url (Präfix u)");
+  const strom = new Blob([b64urlBytes(encodedList.slice(1))]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const bits = new Uint8Array(await new Response(strom).arrayBuffer());
+  if (bits.length * 8 < 131072) throw new Error("Bitfolge kürzer als 16 KB");
+  if (index < 0 || index >= bits.length * 8) throw new Error("Index außerhalb der Liste");
+  return (bits[index >> 3] & (0x80 >> (index % 8))) !== 0;
+}
+
+// Typsichere Zugriffe wie _dict/_liste/_text in pruefen.py.
+const istObjekt = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+const obj = (x) => (istObjekt(x) ? x : {});
+const liste = (x) => (Array.isArray(x) ? x : []);
+const text = (x) => (typeof x === "string" ? x : null);
+const hat = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+function ausstellerId(n) {
+  const i = n.issuer;
+  return text(istObjekt(i) ? i.id : i);
+}
+
+async function pruefeNachweis(jwt, optionen = {}) {
+  const jetzt = optionen.jetzt ?? Date.now();
+  const b = {befunde: [], nachweis: null, werte: {}, namen: {}};
+  const add = (s, t, x) => b.befunde.push([s, t, x]);
+  if (String(jwt).length > MAX_ZEICHEN) { add("fehler", "Größe", `Nachweis länger als ${MAX_ZEICHEN} Zeichen`); return fertig(b); }
+  let kopf, nl;
+  try { [kopf, nl] = await kompaktPruefen(jwt); }
+  catch (e) { add("fehler", "Signatur", e.message); return fertig(b); }
+  add("ok", "Signatur", "RS256, Schlüssel aus did:jwk");
+  if (!istObjekt(nl)) { add("fehler", "Form", "Nutzlast ist kein Objekt"); return fertig(b); }
+  const n = Object.fromEntries(Object.entries(nl).filter(([k]) => !CLAIMS.includes(k)));
+  b.nachweis = n;
+  const typen = n.type;
+  if (!(Array.isArray(typen) && typen.includes("VerifiableCredential") && (typen.includes("OpenBadgeCredential") || typen.includes("AchievementCredential"))))
+    add("fehler", "Form", "kein OpenBadgeCredential");
+  const kontext = n["@context"];
+  if (!(Array.isArray(kontext) && kontext.length && kontext[0] === VC2)) add("fehler", "Form", "@context ist nicht VC 2.0");
+  for (const f of ["id", "issuer", "validFrom", "credentialSubject"]) if (!hat(n, f)) add("fehler", "Form", `${f} fehlt`);
+  if (hat(n, "credentialSubject") && !istObjekt(n.credentialSubject)) add("fehler", "Form", "credentialSubject ist kein Objekt");
+  if (hat(n, "issuer") && ausstellerId(n) === null) add("fehler", "Form", "issuer ohne id");
+  if (b.befunde.some(([s]) => s === "fehler")) return fertig(b);
+
+  const aussteller = ausstellerId(n);
+  if (String(kopf.kid ?? "").split("#")[0] !== aussteller) add("fehler", "Signatur", "Schlüssel gehört nicht der Ausstellerin (kid ≠ issuer)");
+  const soll = {iss: aussteller, jti: n.id, sub: n.credentialSubject.id};
+  for (const [c, w] of Object.entries(soll)) if (typeof w !== "string" || nl[c] !== w) add("fehler", "Claims", `${c} passt nicht zum Nachweis`);
+  for (const [c, f] of [["nbf", "validFrom"], ["exp", "validUntil"]]) {
+    const t = zeit(n[f]);
+    if (hat(n, f) && (t === null || typeof nl[c] !== "number" || nl[c] !== t / 1000)) add("fehler", "Claims", `${c} passt nicht zu ${f}`);
+  }
+  const von = zeit(n.validFrom), bis = zeit(n.validUntil);
+  if (von === null) add("fehler", "Gültigkeit", "validFrom nicht lesbar");
+  else if (hat(n, "validUntil") && bis === null) add("fehler", "Gültigkeit", "validUntil nicht lesbar");
+  else if (jetzt < von) add("fehler", "Gültigkeit", `erst ab ${n.validFrom} gültig`);
+  else if (bis !== null && jetzt > bis) add("fehler", "Gültigkeit", `abgelaufen am ${n.validUntil}`);
+  else add("ok", "Gültigkeit", `${n.validFrom} bis ${hat(n, "validUntil") ? n.validUntil : "offen"}`);
+
+  const s = n.credentialSubject, a = obj(s.achievement);
+  const kid = text(obj(a.criteria).id);
+  const name = kid && hat(REGELWERKE, kid) ? REGELWERKE[kid] : null;
+  if (name) add("ok", "Regelwerk", name);
+  else add("warnung", "Regelwerk", `unbekannt (${kid || "?"}); Zahlen nicht einzuordnen`);
+  const beschreibungen = new Map();
+  for (const d of liste(a.resultDescription)) if (istObjekt(d) && typeof d.id === "string") beschreibungen.set(d.id, text(d.name));
+  const ergebnisse = istObjekt(s.result) ? [s.result] : liste(s.result);
+  for (const e of ergebnisse) {
+    const rd = text(obj(e).resultDescription);
+    if (rd === null || !beschreibungen.has(rd)) add("fehler", "Zahlen", `Ergebnis ohne Beschreibung: ${rd || "?"}`);
+    else if (typeof e.value !== "string") add("fehler", "Zahlen", `Ergebnis ohne Textwert: ${rd}`);
+    else {
+      const k = rd.split("#").pop();
+      b.werte[k] = e.value;
+      b.namen[k] = beschreibungen.get(rd) || k;
+    }
+  }
+  const belege = istObjekt(n.evidence) ? [n.evidence] : liste(n.evidence);
+  if (hat(b.werte, "sitzungen") && b.werte.sitzungen !== String(belege.length)) add("fehler", "Zahlen", "Zahl der Sitzungen ≠ Zahl der Belege");
+  if (text(s.id) !== null && s.id === ausstellerId(n)) add("warnung", "Aussteller", "selbst ausgestellt: Zahlen von der Person, nicht von Dritten");
+
+  const st = n.credentialStatus;
+  if (st === undefined || st === null) add("ok", "Widerruf", "kein Statuseintrag (nicht widerrufbar)");
+  else if (!istObjekt(st) || typeof st.statusListCredential !== "string" || typeof st.statusListIndex !== "string" || !/^[0-9]{1,7}$/.test(st.statusListIndex))
+    add("fehler", "Widerruf", "Statuseintrag unlesbar");
+  else if (!optionen.statusliste) add("warnung", "Widerruf", `nicht geprüft: Statusliste ${st.statusListCredential} nicht übergeben`);
+  else {
+    try {
+      const [lk, roh] = await kompaktPruefen(optionen.statusliste);
+      const sl = obj(roh);
+      const kodiert = text(obj(sl.credentialSubject).encodedList);
+      if (sl.iss !== aussteller || String(lk.kid ?? "").split("#")[0] !== aussteller) add("fehler", "Widerruf", "Statusliste von anderer Ausstellerin");
+      else if (sl.id !== st.statusListCredential) add("fehler", "Widerruf", "falsche Statusliste");
+      else if (kodiert === null) add("fehler", "Widerruf", "Statusliste: encodedList fehlt");
+      else if (await bitGesetzt(kodiert, Number(st.statusListIndex))) add("fehler", "Widerruf", "WIDERRUFEN");
+      else add("ok", "Widerruf", "nicht widerrufen");
+    } catch (e) { add("fehler", "Widerruf", `Statusliste: ${e.message}`); }
+  }
+  return fertig(b);
+}
+
+function fertig(b) {
+  b.gueltig = b.nachweis !== null && !b.befunde.some(([s]) => s === "fehler");
+  return b;
+}
+// </pruefkern>
+
+// <anzeige>
+// Der Prüfkern oben liefert deutsche Befunde (gleich dem Python-Prüfer). Hier werden nur die
+// Anzeige und die Befunde übersetzt; was keine Übersetzung hat, bleibt deutsch (tests prüfen das).
+const SPRACHEN = ["en", "de", "es", "fr"];
+const UI = {
+  de: {
+    titel: "Steerbook prüfen", h1: "Steerbook prüfen",
+    lead: "Prüft einen Steerbook- oder Aufsichtsnachweis (Open Badges 3.0, VC-JWT). Diese Seite sendet nichts: alles geschieht in Ihrem Browser.",
+    label_jwt: "Nachweis (Inhalt der Datei .jwt)", ph_jwt: "eyJhbGciOiJSUzI1NiIs…",
+    aria_datei: "Nachweis als Datei laden", label_status: "Statusliste (optional, für Widerruf):",
+    btn: "Prüfen", h_zahlen: "Zahlen", h_schritte: "Prüfschritte",
+    hinweis: "Nachzählen aus den Sitzungsprotokollen:", footer: "Ein Produkt von irot · © 2026 irot",
+    sprache: "Sprache / Language",
+    v_ok: "Gültig", v_warn: "Gültig – mit Hinweisen", v_bad: "Ungültig",
+    ed_nachweis: "Nachweis", ed_art: "Art", ed_zeitraum: "Zeitraum", ed_ausst: "Ausstellerin", bis: "bis",
+    statusliste: "Statusliste",
+    marken: {ok: "OK", warnung: "HINWEIS", fehler: "FEHLER"},
+    themen: {Signatur: "Signatur", Form: "Form", Claims: "Claims", Gültigkeit: "Gültigkeit", Regelwerk: "Regelwerk",
+      Zahlen: "Zahlen", Aussteller: "Aussteller", Widerruf: "Widerruf", Größe: "Größe"},
+  },
+  en: {
+    titel: "Verify a Steerbook credential", h1: "Verify a Steerbook credential",
+    lead: "Checks a Steerbook or supervision credential (Open Badges 3.0, VC-JWT). This page sends nothing: everything happens in your browser.",
+    label_jwt: "Credential (contents of the .jwt file)", ph_jwt: "eyJhbGciOiJSUzI1NiIs…",
+    aria_datei: "Load the credential from a file", label_status: "Status list (optional, for revocation):",
+    btn: "Verify", h_zahlen: "Figures", h_schritte: "Checks",
+    hinweis: "Recount from the session logs:", footer: "A product of irot · © 2026 irot",
+    sprache: "Sprache / Language",
+    v_ok: "Valid", v_warn: "Valid – with notes", v_bad: "Invalid",
+    ed_nachweis: "Credential", ed_art: "Type", ed_zeitraum: "Period", ed_ausst: "Issuer", bis: "to",
+    statusliste: "status list",
+    marken: {ok: "OK", warnung: "NOTE", fehler: "ERROR"},
+    themen: {Signatur: "Signature", Form: "Format", Claims: "Claims", Gültigkeit: "Validity", Regelwerk: "Rule set",
+      Zahlen: "Figures", Aussteller: "Issuer", Widerruf: "Revocation", Größe: "Size"},
+  },
+  es: {
+    titel: "Verificar una credencial Steerbook", h1: "Verificar una credencial Steerbook",
+    lead: "Comprueba una credencial Steerbook o de supervisión (Open Badges 3.0, VC-JWT). Esta página no envía nada: todo ocurre en tu navegador.",
+    label_jwt: "Credencial (contenido del archivo .jwt)", ph_jwt: "eyJhbGciOiJSUzI1NiIs…",
+    aria_datei: "Cargar la credencial desde un archivo", label_status: "Lista de estado (opcional, para la revocación):",
+    btn: "Verificar", h_zahlen: "Cifras", h_schritte: "Comprobaciones",
+    hinweis: "Recontar desde los registros de sesión:", footer: "Un producto de irot · © 2026 irot",
+    sprache: "Sprache / Language",
+    v_ok: "Válida", v_warn: "Válida – con avisos", v_bad: "No válida",
+    ed_nachweis: "Credencial", ed_art: "Tipo", ed_zeitraum: "Periodo", ed_ausst: "Emisor", bis: "a",
+    statusliste: "lista de estado",
+    marken: {ok: "OK", warnung: "AVISO", fehler: "ERROR"},
+    themen: {Signatur: "Firma", Form: "Formato", Claims: "Claims", Gültigkeit: "Vigencia", Regelwerk: "Reglas",
+      Zahlen: "Cifras", Aussteller: "Emisor", Widerruf: "Revocación", Größe: "Tamaño"},
+  },
+  fr: {
+    titel: "Vérifier une attestation Steerbook", h1: "Vérifier une attestation Steerbook",
+    lead: "Vérifie une attestation Steerbook ou de supervision (Open Badges 3.0, VC-JWT). Cette page n'envoie rien : tout se passe dans votre navigateur.",
+    label_jwt: "Attestation (contenu du fichier .jwt)", ph_jwt: "eyJhbGciOiJSUzI1NiIs…",
+    aria_datei: "Charger l'attestation depuis un fichier", label_status: "Liste d'état (facultative, pour la révocation) :",
+    btn: "Vérifier", h_zahlen: "Chiffres", h_schritte: "Vérifications",
+    hinweis: "Recompter à partir des journaux de session :", footer: "Un produit de irot · © 2026 irot",
+    sprache: "Sprache / Language",
+    v_ok: "Valide", v_warn: "Valide – avec remarques", v_bad: "Non valide",
+    ed_nachweis: "Attestation", ed_art: "Type", ed_zeitraum: "Période", ed_ausst: "Émetteur", bis: "au",
+    statusliste: "liste d'état",
+    marken: {ok: "OK", warnung: "NOTE", fehler: "ERREUR"},
+    themen: {Signatur: "Signature", Form: "Format", Claims: "Claims", Gültigkeit: "Validité", Regelwerk: "Règles",
+      Zahlen: "Chiffres", Aussteller: "Émetteur", Widerruf: "Révocation", Größe: "Taille"},
+  },
+};
+
+// [deutsches Muster, {en, es, fr}]; $1, $2 setzen die Treffer ein. Spezielles vor Allgemeinem.
+const MSG = [
+  [/^RS256, Schlüssel aus did:jwk$/, {en: "RS256, key taken from the did:jwk", es: "RS256, clave tomada del did:jwk", fr: "RS256, clé tirée du did:jwk"}],
+  [/^kein kompaktes JWS$/, {en: "not a compact JWS", es: "no es un JWS compacto", fr: "pas un JWS compact"}],
+  [/^JWS nicht lesbar$/, {en: "JWS cannot be read", es: "no se puede leer el JWS", fr: "JWS illisible"}],
+  [/^unerlaubte Kopfzeile$/, {en: "header field not allowed", es: "campo de cabecera no permitido", fr: "champ d'en-tête non autorisé"}],
+  [/^Verfahren (.*) nicht erlaubt$/, {en: "algorithm $1 not allowed", es: "algoritmo $1 no permitido", fr: "algorithme $1 non autorisé"}],
+  [/^typ muss JWT sein$/, {en: "typ must be JWT", es: "typ debe ser JWT", fr: "typ doit valoir JWT"}],
+  [/^kid ist kein did:jwk$/, {en: "kid is not a did:jwk", es: "kid no es un did:jwk", fr: "kid n'est pas un did:jwk"}],
+  [/^did:jwk nicht lesbar$/, {en: "did:jwk cannot be read", es: "no se puede leer el did:jwk", fr: "did:jwk illisible"}],
+  [/^did:jwk enthält keinen öffentlichen RSA-Schlüssel$/, {en: "did:jwk holds no public RSA key", es: "el did:jwk no contiene una clave RSA pública", fr: "le did:jwk ne contient pas de clé RSA publique"}],
+  [/^Schlüssel kürzer als 2048 Bit$/, {en: "key shorter than 2048 bits", es: "clave de menos de 2048 bits", fr: "clé de moins de 2048 bits"}],
+  [/^Signatur hier nicht prüfbar: der Browser erlaubt WebCrypto nur auf https:\/\/ oder als lokale Datei$/, {en: "Signature cannot be checked here: the browser allows WebCrypto only on https:// or as a local file", es: "La firma no se puede comprobar aquí: el navegador solo permite WebCrypto en https:// o como archivo local", fr: "Signature non vérifiable ici : le navigateur n'autorise WebCrypto que sur https:// ou en fichier local"}],
+  [/^Signatur falsch$/, {en: "signature is wrong", es: "firma incorrecta", fr: "signature incorrecte"}],
+  [/^Nutzlast nicht lesbar$/, {en: "payload cannot be read", es: "no se puede leer la carga útil", fr: "contenu (payload) illisible"}],
+  [/^kein base64url$/, {en: "not valid base64url", es: "no es base64url válido", fr: "base64url invalide"}],
+  [/^Nachweis länger als (\d+) Zeichen$/, {en: "credential longer than $1 characters", es: "credencial de más de $1 caracteres", fr: "attestation de plus de $1 caractères"}],
+  [/^Nutzlast ist kein Objekt$/, {en: "payload is not an object", es: "la carga útil no es un objeto", fr: "le contenu n'est pas un objet"}],
+  [/^kein OpenBadgeCredential$/, {en: "not an OpenBadgeCredential", es: "no es una OpenBadgeCredential", fr: "pas une OpenBadgeCredential"}],
+  [/^@context ist nicht VC 2\.0$/, {en: "@context is not VC 2.0", es: "@context no es VC 2.0", fr: "@context n'est pas VC 2.0"}],
+  [/^credentialSubject ist kein Objekt$/, {en: "credentialSubject is not an object", es: "credentialSubject no es un objeto", fr: "credentialSubject n'est pas un objet"}],
+  [/^issuer ohne id$/, {en: "issuer has no id", es: "issuer sin id", fr: "issuer sans id"}],
+  [/^Statusliste: encodedList fehlt$/, {en: "status list: encodedList is missing", es: "lista de estado: falta encodedList", fr: "liste d'état : encodedList manque"}],
+  [/^(\S+) fehlt$/, {en: "$1 is missing", es: "falta $1", fr: "$1 manque"}],
+  [/^Schlüssel gehört nicht der Ausstellerin \(kid ≠ issuer\)$/, {en: "key does not belong to the issuer (kid ≠ issuer)", es: "la clave no pertenece a quien emite (kid ≠ issuer)", fr: "la clé n'appartient pas à l'émetteur (kid ≠ issuer)"}],
+  [/^(\S+) passt nicht zum Nachweis$/, {en: "$1 does not match the credential", es: "$1 no coincide con la credencial", fr: "$1 ne correspond pas à l'attestation"}],
+  [/^(\S+) passt nicht zu (\S+)$/, {en: "$1 does not match $2", es: "$1 no coincide con $2", fr: "$1 ne correspond pas à $2"}],
+  [/^(validFrom|validUntil) nicht lesbar$/, {en: "$1 cannot be read", es: "no se puede leer $1", fr: "$1 illisible"}],
+  [/^erst ab (.+) gültig$/, {en: "not valid before $1", es: "válida solo desde $1", fr: "valable seulement à partir du $1"}],
+  [/^abgelaufen am (.+)$/, {en: "expired on $1", es: "caducó el $1", fr: "expirée le $1"}],
+  [/^(\S+) bis offen$/, {en: "$1, no end date", es: "$1, sin fecha de fin", fr: "$1, sans date de fin"}],
+  [/^(\S+) bis (\S+)$/, {en: "$1 to $2", es: "$1 hasta $2", fr: "$1 au $2"}],
+  [/^Kennzahlen (v[\d.]+)$/, {en: "Metrics $1", es: "Indicadores $1", fr: "Indicateurs $1"}],
+  [/^Aufsicht (v[\d.]+)$/, {en: "Supervision $1", es: "Supervisión $1", fr: "Supervision $1"}],
+  [/^unbekannt \((.*)\); Zahlen nicht einzuordnen$/, {en: "unknown ($1); figures cannot be interpreted", es: "desconocido ($1); las cifras no se pueden interpretar", fr: "inconnu ($1) ; chiffres non interprétables"}],
+  [/^Ergebnis ohne Beschreibung: (.*)$/, {en: "result without description: $1", es: "resultado sin descripción: $1", fr: "résultat sans description : $1"}],
+  [/^Ergebnis ohne Textwert: (.*)$/, {en: "result without text value: $1", es: "resultado sin valor de texto: $1", fr: "résultat sans valeur texte : $1"}],
+  [/^Zahl der Sitzungen ≠ Zahl der Belege$/, {en: "number of sessions ≠ number of evidence entries", es: "número de sesiones ≠ número de pruebas", fr: "nombre de sessions ≠ nombre de preuves"}],
+  [/^selbst ausgestellt: Zahlen von der Person, nicht von Dritten$/, {en: "self-issued: figures come from the person, not from a third party", es: "autoemitida: las cifras las pone la persona, no un tercero", fr: "auto-émise : les chiffres viennent de la personne, pas d'un tiers"}],
+  [/^kein Statuseintrag \(nicht widerrufbar\)$/, {en: "no status entry (cannot be revoked)", es: "sin entrada de estado (no revocable)", fr: "aucune entrée d'état (non révocable)"}],
+  [/^Statuseintrag unlesbar$/, {en: "status entry cannot be read", es: "entrada de estado ilegible", fr: "entrée d'état illisible"}],
+  [/^nicht geprüft: Statusliste (.*) nicht übergeben$/, {en: "not checked: status list $1 not provided", es: "sin comprobar: lista de estado $1 no aportada", fr: "non vérifié : liste d'état $1 non fournie"}],
+  [/^Statusliste von anderer Ausstellerin$/, {en: "status list from a different issuer", es: "lista de estado de un emisor distinto", fr: "liste d'état d'un autre émetteur"}],
+  [/^falsche Statusliste$/, {en: "wrong status list", es: "lista de estado equivocada", fr: "mauvaise liste d'état"}],
+  [/^WIDERRUFEN$/, {en: "REVOKED", es: "REVOCADA", fr: "RÉVOQUÉE"}],
+  [/^nicht widerrufen$/, {en: "not revoked", es: "no revocada", fr: "non révoquée"}],
+  [/^encodedList ist nicht Multibase base64url \(Präfix u\)$/, {en: "encodedList is not multibase base64url (prefix u)", es: "encodedList no es base64url multibase (prefijo u)", fr: "encodedList n'est pas du base64url multibase (préfixe u)"}],
+  [/^Bitfolge kürzer als 16 KB$/, {en: "bit string shorter than 16 KB", es: "cadena de bits de menos de 16 KB", fr: "chaîne de bits de moins de 16 Ko"}],
+  [/^Index außerhalb der Liste$/, {en: "index outside the list", es: "índice fuera de la lista", fr: "index hors de la liste"}],
+];
+
+function uebersetze(text, sprache) {
+  if (sprache === "de" || !UI[sprache]) return text;
+  for (const [muster, tr] of MSG) {
+    const m = text.match(muster);
+    if (m) return tr[sprache].replace(/\$(\d)/g, (_, i) => m[Number(i)]);
+  }
+  const rest = text.match(/^Statusliste: (.*)$/);  // «Statusliste: » + Meldung aus Signaturprüfung usw.
+  if (rest) return UI[sprache].statusliste + ": " + uebersetze(rest[1], sprache);
+  return text;
+}
+// </anzeige>
+
+// Oberfläche
+const $ = (id) => document.getElementById(id);
+const leseDatei = (eingabe) => eingabe.files[0] ? eingabe.files[0].text() : Promise.resolve(null);
+function zelle(text, klasse) { const td = document.createElement("td"); td.textContent = text; if (klasse) td.className = klasse; return td; }
+
+let sprache = "en", letztes = null;
+const wunsch = (location.hash.match(/^#(en|de|es|fr)$/) || [])[1] || String(navigator.language || "en").slice(0, 2).toLowerCase();
+sprache = SPRACHEN.includes(wunsch) ? wunsch : "en";
+
+function anwenden() {
+  const u = UI[sprache];
+  document.documentElement.lang = sprache;
+  document.title = u.titel;
+  $("sprache").value = sprache;
+  for (const e of document.querySelectorAll("[data-i]")) e.textContent = u[e.dataset.i];
+  for (const e of document.querySelectorAll("[data-aria]")) e.setAttribute("aria-label", u[e.dataset.aria]);
+  $("jwt").placeholder = u.ph_jwt;
+  if (letztes) zeige(letztes);
+}
+
+function zeige(b) {
+  const u = UI[sprache];
+  const warn = b.befunde.some(([s]) => s === "warnung");
+  const urteil = $("urteil");
+  urteil.className = "urteil " + (b.gueltig ? (warn ? "warnung" : "ok") : "fehler");
+  urteil.textContent = b.gueltig ? (warn ? u.v_warn : u.v_ok) : u.v_bad;
+  const ed = $("eckdaten"); ed.replaceChildren();
+  const n = b.nachweis || {};
+  const s = n.credentialSubject || {};
+  for (const [k, v] of [[u.ed_nachweis, n.name], [u.ed_art, ((s.achievement || {}).achievementType || "").replace(/^ext:/, "")],
+    [u.ed_zeitraum, s.activityStartDate ? `${s.activityStartDate.slice(0, 10)} ${u.bis} ${(s.activityEndDate || "").slice(0, 10)}` : ""],
+    [u.ed_ausst, n.issuer ? String(n.issuer.id || n.issuer).slice(0, 24) + "…" : ""]]) {
+    if (!v) continue;
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    ed.append(dt, dd);
+  }
+  const prozent = new Set(((s.achievement || {}).resultDescription || [])
+    .filter((d) => d.resultType === "Percent").map((d) => String(d.id).split("#").pop()));
+  const tb = $("werte").tBodies[0]; tb.replaceChildren();
+  for (const [k, v] of Object.entries(b.werte)) {
+    const tr = document.createElement("tr");
+    tr.append(zelle(b.namen[k] || k), zelle(prozent.has(k) ? `${v} %` : v, "wert"));
+    tb.append(tr);
+  }
+  const ul = $("befunde"); ul.replaceChildren();
+  for (const [st, thema, text] of b.befunde) {
+    const li = document.createElement("li");
+    const m = document.createElement("span"); m.className = "marke " + st;
+    m.textContent = u.marken[st];
+    li.append(m, ` ${u.themen[thema] || thema}: ${uebersetze(text, sprache)}`); ul.append(li);
+  }
+  $("ergebnis").hidden = false;
+}
+
+$("sprache").addEventListener("change", () => { sprache = $("sprache").value; anwenden(); });
+$("datei").addEventListener("change", async () => { const t = await leseDatei($("datei")); if (t) $("jwt").value = t.trim(); });
+$("pruefen").addEventListener("click", async () => {
+  letztes = await pruefeNachweis($("jwt").value, {statusliste: await leseDatei($("status"))});
+  zeige(letztes);
+});
+anwenden();
+</script>
+</body>
+</html>

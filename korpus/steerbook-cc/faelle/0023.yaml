@@ -1,0 +1,49 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0023
+art: aufgabe
+titel: Abgebrochener Werkzeugaufruf
+beschreibung: 'toolDenialKind cancelled: weder Ablehnung noch Sperre noch Testlauf; der nächste Auftrag
+  ist keine Korrektur.'
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0023.jsonl
+  sha256: 075e46777948f9c93b9766923cb79f3db45629275f3a1c4c2feb8df1bf5e531b
+erwartet:
+  human.prompts:
+    exakt: 2
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 0
+  human.approvals:
+    exakt: 0
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.policy_blocks:
+    exakt: 0
+  outcome.commits:
+    exakt: 0
+  outcome.test_runs:
+    exakt: 0
+  outcome.test_runs_ok:
+    exakt: 0
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- robust
+- tests

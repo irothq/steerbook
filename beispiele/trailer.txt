@@ -1,0 +1,4 @@
+Tool use: claude-code 2.1.257 (claude-opus-5-5), 8 tool calls by the agent. Human input: 1 prompt, 0 interventions, 0 rejected tool calls, 0 corrections. Tests run in the session: 3 (2 passed). Counts from Steerbook record urn:steerbook:record:b33d270f3b8f647564cc11681213231f (self-attested, reproducible).
+
+Assisted-by: claude-code 2.1.257 (claude-opus-5-5)
+Steerbook-Record: urn:steerbook:record:b33d270f3b8f647564cc11681213231f

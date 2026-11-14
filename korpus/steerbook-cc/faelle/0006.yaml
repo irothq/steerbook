@@ -1,0 +1,42 @@
+schema: pruefstand/fall/v1
+id: steerbook-cc/2026/0006
+art: aufgabe
+titel: 'Genehmigungen: von der Person und aus der Konfiguration'
+beschreibung: Nur Entscheidungen mit Quelle user_* zählen; config zählt nicht. Ablehnung über permissionDecision.
+eingabe:
+  transkript: transkript
+  salz_hex: '0000000000000000000000000000000000000000000000000000000000000000'
+dateien:
+- name: transkript
+  pfad: daten/0006.jsonl
+  sha256: ec4571aa99504fb83519529b017133cffa9a6b88c8d6d471f43ff8c52ee5d441
+erwartet:
+  human.prompts:
+    exakt: 1
+  human.interventions:
+    exakt: 0
+  human.interruptions:
+    exakt: 0
+  human.rejections:
+    exakt: 1
+  human.approvals:
+    exakt: 1
+  human.takeovers:
+    exakt: 0
+  human.external_edits:
+    exakt: 0
+  human.corrections:
+    exakt: 0
+  agent.tool_calls:
+    exakt: 3
+gueltig_ab: '2026-11-06'
+gueltig_bis: null
+status: entwurf
+herkunft:
+  erzeugt: ki
+  quelle: synthetisch; Feldnamen nach Struktur-Zählung echter Claude-Code-Protokolle 2.1.x (nur Typen
+    und Schlüssel, 06.11.2026)
+  erzeugt_am: '2026-11-06'
+tags:
+- genehmigung
+- ablehnung
