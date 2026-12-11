@@ -59,11 +59,16 @@ L = {
         "pruefstand-adapter": "System unter Prüfung für den Conformbench-Runner (Konformitätskorpus)",
         "hook-sessionend": "Hook für das Ereignis SessionEnd von Claude Code (wird nicht automatisch eingerichtet)",
         "abarbeiten": "Warteschlange in signierte Sitzungsnachweise umwandeln",
+        "hook-install": "Hook in die Einstellungen von Claude Code eintragen (zeigt zuerst; schreibt nur mit --apply)",
+        "hook-remove": "Nur diesen Hook aus den Einstellungen von Claude Code entfernen (zeigt zuerst; schreibt nur mit --apply)",
         "status": "Übersicht (nur lesen): Wallet, Sitzungsnachweise, Warteschlange, Fehler; kommen Sitzungen an?",
         "wallet": "Wallet anlegen oder anzeigen (did:jwk)",
         "ausstellen": "Steerbook-Nachweis ausstellen",
         "aufsicht": "Aufsichtsnachweis nach den öffentlichen Regeln ableiten, oder sagen, was fehlt",
         "trailer": "Assisted-by-Trailer und Changelog-Absatz für einen Commit",
+        "commit-trailer": "Der Git-Haken selbst: hängt Assisted-by der letzten Sitzung dieses Ordners an die Commit-Nachricht (hält nie einen Commit auf)",
+        "git-hook-install": "Git-Haken einrichten, der jedem Commit den Assisted-by-Trailer anhängt (zeigt zuerst; schreibt nur mit --apply)",
+        "git-hook-remove": "Nur diesen Git-Haken entfernen (zeigt zuerst; schreibt nur mit --apply)",
         "struktur": "Formatdrift im Protokoll prüfen (nur Zählungen; Code 1 bei Drift)",
         "widerrufen": "Statuseintrag als widerrufen markieren",
         "statusliste": "Widerrufsliste schreiben (W3C Bitstring Status List)",
@@ -137,7 +142,7 @@ P["how"] = {
 <h2 id="steps">Die Schritte</h2>
 <ol class="steps">
 <li><strong>Ihr Agent schreibt sein Protokoll.</strong> Claude Code legt jede Sitzung als JSONL-Datei ab. Daran ändert Steerbook nichts.</li>
-<li><strong>Ein Hook reiht die Sitzung ein (optional).</strong> <code>steerbook hook-sessionend</code> läuft, wenn eine Claude-Code-Sitzung endet, schreibt eine Zeile in eine Warteschlange und startet die Verarbeitung im Hintergrund. Er wird nie automatisch eingerichtet: Das ist eine dauerhafte Einstellung und braucht Ihr Ja. Er liest das Protokoll nicht und bleibt daher schnell; die Tests messen unter einer Sekunde bei einem Protokoll von 50 MB. Ohne Hook rufen Sie <code>steerbook extract &lt;protokoll.jsonl&gt;</code> von Hand auf.</li>
+<li><strong>Ein Hook reiht die Sitzung ein (optional).</strong> <code>steerbook hook-sessionend</code> läuft, wenn eine Claude-Code-Sitzung endet, schreibt eine Zeile in eine Warteschlange und startet die Verarbeitung im Hintergrund. Er wird nie automatisch eingerichtet: Das ist eine dauerhafte Einstellung und braucht Ihr Ja. <code>steerbook hook-install</code> zeigt, was in Ihren Einstellungen von Claude Code dazukäme, und schreibt nur mit <code>--apply</code>; <code>steerbook hook-remove</code> nimmt genau diesen Eintrag wieder heraus. Er liest das Protokoll nicht und bleibt daher schnell; die Tests messen unter einer Sekunde bei einem Protokoll von 50 MB. Ohne Hook rufen Sie <code>steerbook extract &lt;protokoll.jsonl&gt;</code> von Hand auf.</li>
 <li><strong>Aus der Warteschlange werden signierte Sitzungsnachweise.</strong> <code>steerbook abarbeiten</code> (der Hook startet es; Sie können es auch selbst aufrufen) schreibt je Sitzung einen Nachweis nach <code>~/.steerbook/records/</code>. Eine fortgesetzte Sitzung mit längerem Protokoll ersetzt ihren älteren Nachweis. Was nicht geht, steht mit Grund, aber nie mit Inhalt, in <code>~/.steerbook/fehler.jsonl</code>; <code>steerbook status</code> zeigt, ob Sitzungen ankommen.</li>
 <li><strong>Sie stellen den Nachweis aus.</strong> <code>steerbook ausstellen -o steerbook.jwt</code> fasst die Sitzungsnachweise zu einem Open-Badges-3.0-Nachweis mit [[n_metrics]] Kennzahlen zusammen. Er gilt [[valid_days]] Tage und führt die Sitzungsnachweise als Beleg auf.</li>
 <li><strong>Wahlweise der Aufsichtsnachweis.</strong> <code>steerbook aufsicht -o aufsicht.jwt</code> wendet die <a href="[[link:oversight]]#levels">öffentlichen Regeln</a> an oder sagt Ihnen, was für Stufe 1 fehlt.</li>
@@ -295,6 +300,10 @@ P["trailer"] = {
 <li>Der Text enthält nur Zahlen. Keine Aufträge im Wortlaut, keine Pfade, keine Dateinamen.</li>
 <li><code>git interpret-trailers --parse</code> liest die Trailer; die Tests prüfen das für drei Nachrichtenformen.</li>
 </ul>
+
+<h2 id="auto">Bei jedem Commit automatisch anhängen</h2>
+<p><code>steerbook git-hook-install</code> zeigt, was eingerichtet würde; mit <code>--apply</code> schreibt es einen <code>prepare-commit-msg</code>-Haken in das Repository. Danach bekommt jeder <code>git commit</code> den <code>Assisted-by</code>-Trailer der jüngsten Sitzung, die im selben Ordner lief und höchstens 12 Stunden alt ist. Es wird nichts angehängt, wenn es keine solche Sitzung gibt, bei Merge und Squash oder wenn der Trailer schon da ist (ein <code>--amend</code> verdoppelt ihn also nicht). Der Haken hält nie einen Commit auf und überschreibt nie einen Haken, der nicht von Steerbook ist. <code>steerbook git-hook-remove</code> nimmt ihn wieder heraus. <code>steerbook trailer --aktuell</code> zeigt, was angehängt würde.</p>
+<p>Zugeordnet wird über den Ordner: Die Sitzung muss in dem Ordner gelaufen sein, in dem <code>git commit</code> läuft, meist die Wurzel des Repositorys.</p>
 
 <h2 id="why">Warum diese Form</h2>
 <p>Die KI-Richtlinie des LLVM-Projekts verlangt einen Trailer in der Commit-Nachricht wie <code>Assisted-by: &lt;name of code assistant&gt;</code> und legt das Format des Werts nicht fest. Die Dokumentation des Linux-Kernels zu erzeugten Inhalten nennt keinen festen Trailer und verlangt Offenheit im Changelog: welche Werkzeuge, eine Zusammenfassung der Hilfe und wie getestet wurde. Steerbook bietet beides: den Trailer und einen Absatz mit den Zahlen. Die Quellen stehen in <a href="[[gh:docs/TRAILER.md]]">docs/TRAILER.md</a> (gelesen am 6.11.2026); prüfen Sie die aktuelle Richtlinie Ihres Projekts, sie kann abweichen.</p>

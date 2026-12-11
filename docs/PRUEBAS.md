@@ -23,6 +23,9 @@ Befehl (nie parallel, eine Reihenfolge):
 | `tests/test_pruefer_robust.py` | 11 | 60 verdrehte, neu signierte Nutzlasten: Python und Prüfseite (Node) stürzen nie ab und liefern dieselben Befunde; Größengrenze (8 000 000 Zeichen); 30. Februar und `type` als Text werden in beiden gleich abgewiesen; Signatur mit Fremdzeichen oder verschobenen Restbits wird in beiden abgewiesen |
 | `tests/test_beispiele.py` | 12 | Beispiele in `beispiele/`: Nachweise gültig, Belege signiert und nachgerechnet, OB-3.0-Schema, kein privates Material, Erzeugungsskript läuft |
 | `tests/test_revision.py` | Revision | Beim Durchlesen gefundene Fehler, jeder mit eigener Prüfung (u. a. Nachzählen in Unterordnern, riesige Zeile, Steuerzeichen, `status`): Zeitstempel am Bereichsrand, Warteschlange (Gift-Eintrag, beschädigter alter Nachweis, Fehlerspur, relative Pfade, Liegengebliebenes), Statusliste (Index, Adresse, kein verbrauchter Index), Befehlszeile ohne Traceback, Wallet (Ort und Grund, gleichzeitiges Anlegen, Dateirechte), loses Ersatzzeichen, unmögliche Daten, strenges base64url |
+| `tests/test_commit_trailer.py` | 17 | `Assisted-by` bei jedem Commit: Zuordnung über den Ordner (jüngste, anderes Projekt, zu alt, Symlink, ohne Wallet), Trailer vor den Kommentarzeilen und nie doppelt, merge/squash in Ruhe, echtes git: Haken einrichten, Commit und `--amend`, anderer Ordner, kaputte Wallet hält den Commit nicht auf, fremder Haken bleibt, entfernen, `core.hooksPath` |
+| `tests/test_zeitraum.py` | 16 | `ausstellen --von/--bis`: beide Grenzen gelten mit (Sitzungen am ersten und am letzten Tag, eine Sitzung mit Beginn am letzten Tag und Ende danach), nur von / nur bis, kein Zeitraum = alle, leerer Zeitraum nennt ihn, ungültige oder verdrehte Daten, Belege = nur die enthaltenen Records, der Nachweis besteht die Prüfung auch mit allen Records, Befehlszeile |
+| `tests/test_hook_einrichten.py` | 15 | `hook-install` / `hook-remove`: zeigt ohne `--apply` nur; legt an; behält alles andere und sichert; zweites Mal ändert nichts; kaputte oder fremd geformte Einstellungen bleiben unberührt; entfernt nur den eigenen Eintrag und räumt leere Behälter auf; der eingetragene Befehl läuft wie in Claude Code; `status` zeigt den Hook |
 | `tests/test_web.py` | Web | `web/`: baut ohne Marken-Dateien und besteht `web/check.py`; keine persönlichen Pfade; Zahlen aus dem Repository |
 | `tests/test_hook.py` | 3 | Hook < 1 s bei 50 MB, ohne schwere Importe; Fehler still; Warteschlange entdoppelt, Fehlergründe ohne Inhalt; Fortsetzung ersetzt, kürzer nicht; Sperre; Hintergrundlauf erzeugt den Nachweis; Wallet einmalig, 0600, did:jwk ohne `d` |
 
@@ -108,3 +111,20 @@ einem Platzhalter für `crypto.subtle` nur auf Darstellung geprüft. Die echte K
 Node 22 (`test_pruefer_html.py`).
 
 Korpus neu bauen: `.venv/bin/python korpus/steerbook-cc/bauen.py` (der Test vergleicht byteweise).
+
+- 11.12. (Block 15, Hook ein- und austragen): 15 Prüfungen zuerst rot (Unterbefehl fehlte). Eine eigene
+  Prüfung war zunächst wertlos (`… or sys.platform` immer wahr) und wurde durch einen echten
+  Zustand ersetzt: nach dem Einreihen steht der Eintrag in der Warteschlange, in Arbeit oder als
+  Fehler vermerkt. Die Webseite brach beim Bauen ab, weil die zwei neuen Befehle in den vier
+  Sprachen keine Beschreibung hatten — der Wächter der Seite hat gewirkt.
+- 11.12. (Block 16, Zeitraum): 10 von 11 Prüfungen zuerst rot (die elfte, «kein Zeitraum = alle», galt
+  schon). Grenzfall von Hand festgelegt: maßgeblich ist der Tag des **Beginns** (UTC); eine Sitzung,
+  die am letzten Tag beginnt und danach endet, gehört dazu.
+- 11.12. (Block 17, Trailer bei jedem Commit): 18 von 19 Prüfungen auf Anhieb grün; eine rot durch
+  einen Fehler der Prüfung selbst (`git commit --amend` eines leeren Commits braucht
+  `--allow-empty`). Die Zuordnung lief gegen echtes git in Prüfordnern (Commit, Amend, `core.hooksPath`).
+- 11.12. (Mutationsprobe Blöcke 15–17 auf einer Kopie des Commits `45dabd3`, 17 Mutanten): 14
+  getötet, 3 überlebten, alle echte Lücken der Prüfungen, danach geschlossen: der Grund von «von
+  nach bis» wurde nicht geprüft (jede Zeitraum-Meldung genügte), das strenge Datumsformat
+  (`2026-3-1`) fehlte, und `trailer` ohne oder mit beiden Angaben (Datei und `--aktuell`) war
+  ungeprüft.

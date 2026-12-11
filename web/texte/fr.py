@@ -61,11 +61,16 @@ L = {
         "pruefstand-adapter": "Système sous test pour l’exécuteur Conformbench (corpus de conformité)",
         "hook-sessionend": "Hook pour l’événement SessionEnd de Claude Code (non installé automatiquement)",
         "abarbeiten": "Transformer la file d’attente en relevés de session signés",
+        "hook-install": "Ajouter le hook aux réglages de Claude Code (montre d’abord ce qu’il ferait ; n’écrit qu’avec --apply)",
+        "hook-remove": "Retirer seulement ce hook des réglages de Claude Code (montre d’abord ; n’écrit qu’avec --apply)",
         "status": "Aperçu en lecture seule : portefeuille, relevés, file d’attente, erreurs ; les sessions arrivent-elles ?",
         "wallet": "Créer ou afficher le portefeuille (did:jwk)",
         "ausstellen": "Émettre l’attestation Steerbook",
         "aufsicht": "Dériver l’attestation de supervision par les règles publiques, ou dire ce qui manque",
         "trailer": "Trailer Assisted-by et paragraphe de changelog pour un commit",
+        "commit-trailer": "Le hook git lui-même : ajoute Assisted-by de la dernière session de ce dossier au message du commit (ne bloque jamais un commit)",
+        "git-hook-install": "Installer un hook git qui ajoute le trailer Assisted-by à chaque commit (montre d’abord ; n’écrit qu’avec --apply)",
+        "git-hook-remove": "Retirer seulement ce hook git (montre d’abord ; n’écrit qu’avec --apply)",
         "struktur": "Contrôler la dérive du format du journal (comptes seulement ; code 1 en cas de dérive)",
         "widerrufen": "Marquer une entrée d’état comme révoquée",
         "statusliste": "Écrire la liste de révocation (W3C Bitstring Status List)",
@@ -139,7 +144,7 @@ P["how"] = {
 <h2 id="steps">Les étapes</h2>
 <ol class="steps">
 <li><strong>Votre agent écrit son journal.</strong> Claude Code enregistre chaque session dans un fichier JSONL. Steerbook n’y change rien.</li>
-<li><strong>Un hook met la session en file d’attente (facultatif).</strong> <code>steerbook hook-sessionend</code> s’exécute à la fin d’une session Claude Code, ajoute une ligne à une file d’attente et lance le traitement en arrière-plan. Il n’est jamais installé automatiquement : c’est un réglage permanent qui demande votre accord. Il ne lit pas le journal, donc il reste rapide ; les tests mesurent moins d’une seconde sur un journal de 50 Mo. Sans le hook, lancez <code>steerbook extract &lt;journal.jsonl&gt;</code> à la main.</li>
+<li><strong>Un hook met la session en file d’attente (facultatif).</strong> <code>steerbook hook-sessionend</code> s’exécute à la fin d’une session Claude Code, ajoute une ligne à une file d’attente et lance le traitement en arrière-plan. Il n’est jamais installé automatiquement : c’est un réglage permanent qui demande votre accord. <code>steerbook hook-install</code> montre ce qu’il ajouterait à vos réglages de Claude Code et n’écrit qu’avec <code>--apply</code> ; <code>steerbook hook-remove</code> retire exactement cette entrée. Il ne lit pas le journal, donc il reste rapide ; les tests mesurent moins d’une seconde sur un journal de 50 Mo. Sans le hook, lancez <code>steerbook extract &lt;journal.jsonl&gt;</code> à la main.</li>
 <li><strong>La file d’attente devient des relevés signés.</strong> <code>steerbook abarbeiten</code> (le hook le lance ; vous pouvez aussi l’exécuter à la main) écrit un relevé par session dans <code>~/.steerbook/records/</code>. Une session poursuivie, avec un journal plus long, remplace son ancien relevé. Ce qui ne peut pas être traité est noté, avec la raison mais jamais avec du contenu, dans <code>~/.steerbook/fehler.jsonl</code> ; <code>steerbook status</code> montre si des sessions arrivent.</li>
 <li><strong>Vous émettez l’attestation.</strong> <code>steerbook ausstellen -o steerbook.jwt</code> agrège les relevés en une attestation Open Badges 3.0 avec [[n_metrics]] indicateurs. Elle est valable [[valid_days]] jours et cite les relevés comme éléments de preuve.</li>
 <li><strong>Au choix, l’attestation de supervision.</strong> <code>steerbook aufsicht -o aufsicht.jwt</code> applique les <a href="[[link:oversight]]#levels">règles publiques</a> ou vous dit ce qui manque pour le niveau 1.</li>
@@ -297,6 +302,10 @@ P["trailer"] = {
 <li>Le texte ne contient que des chiffres. Ni demandes en clair, ni chemins, ni noms de fichiers.</li>
 <li><code>git interpret-trailers --parse</code> lit les trailers ; les tests le vérifient pour trois formes de message.</li>
 </ul>
+
+<h2 id="auto">L’ajouter automatiquement à chaque commit</h2>
+<p><code>steerbook git-hook-install</code> montre ce qu’il installerait ; avec <code>--apply</code> il écrit un hook <code>prepare-commit-msg</code> dans le dépôt. Ensuite chaque <code>git commit</code> reçoit le trailer <code>Assisted-by</code> de la dernière session exécutée dans le même dossier, âgée de 12 heures au plus. Rien n’est ajouté s’il n’y a pas de telle session, pour les merges et les squashs, ni quand le trailer est déjà là (<code>--amend</code> ne le double donc pas). Le hook ne bloque jamais un commit et n’écrase jamais un hook qui n’est pas celui de Steerbook. <code>steerbook git-hook-remove</code> le retire. <code>steerbook trailer --aktuell</code> montre ce qu’il ajouterait.</p>
+<p>L’association se fait par le dossier : la session doit avoir tourné dans le dossier où s’exécute <code>git commit</code>, en général la racine du dépôt.</p>
 
 <h2 id="why">Pourquoi cette forme</h2>
 <p>La politique sur les outils d’IA du projet LLVM demande un trailer dans le message de commit comme <code>Assisted-by: &lt;name of code assistant&gt;</code> et ne fixe pas le format de la valeur. La documentation du noyau Linux sur le contenu généré ne nomme aucun trailer fixe et demande de la transparence dans le changelog : quels outils, un résumé de l’aide et comment cela a été testé. Steerbook propose les deux : le trailer et un paragraphe avec les chiffres. Les sources sont citées dans <a href="[[gh:docs/TRAILER.md]]">docs/TRAILER.md</a> (lues le 6.11.2026) ; consultez la politique en vigueur de votre projet, qui peut différer.</p>

@@ -38,7 +38,7 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 path = [
   "README.md",
-  "docs/CURSOR.md", "docs/HOOK.md", "docs/PRUEBAS.md", "docs/STRUKTUR.md", "docs/TRAILER.md",
+  "docs/CURSOR.md", "docs/OPENCODE.md", "docs/HOOK.md", "docs/PRUEBAS.md", "docs/STRUKTUR.md", "docs/TRAILER.md",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 irot"

@@ -1,7 +1,21 @@
-# Hook in Claude Code einrichten (nicht eingerichtet)
+# Hook in Claude Code einrichten
 
-Der Hook wird **nicht** automatisch eingetragen: das ist eine dauerhafte Einstellung und braucht
-das Ja der Person. So sähe der Eintrag in `~/.claude/settings.json` aus:
+Der Hook ist eine dauerhafte Einstellung der Person und wird **nie von allein** eingetragen. Ein
+Befehl zeigt zuerst, was er täte, und schreibt erst mit `--apply`:
+
+```bash
+steerbook hook-install            # zeigt nur, schreibt nichts
+steerbook hook-install --apply    # trägt ihn in ~/.claude/settings.json ein
+steerbook hook-remove --apply     # nimmt genau diesen Eintrag wieder heraus
+steerbook status                  # Zeile «Hook:» zeigt, ob er eingetragen ist
+```
+
+- Es wird nur der eigene Eintrag hinzugefügt oder entfernt; alle anderen Einstellungen und Hooks
+  bleiben. Die bisherige Datei bleibt als `settings.json.steerbook-sicherung`. Ein zweites
+  `hook-install` ändert nichts. Eine kaputte Einstellungsdatei wird nie überschrieben.
+- Mit `--settings <datei>` lässt sich eine andere Einstellungsdatei nehmen (etwa die eines
+  Projekts: `.claude/settings.json`), mit `--command` ein anderer Befehl.
+- Der Eintrag sieht so aus (Befehl: dieses `steerbook` samt seinem Python):
 
 ```json
 {

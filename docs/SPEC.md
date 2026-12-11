@@ -103,7 +103,9 @@ payload = credential + `iss`, `jti`, `nbf`, `exp`, `sub`. Issuer = holder = the 
 - **Steerbook** — `achievementType: "ext:Steerbook"`; 16 results, defined with formulas in
   `src/steerbook/regeln/kennzahlen-v0.1.json`; `criteria.id` =
   `urn:steerbook:regeln:kennzahlen-v0.1:<first 32 hex of SHA-256 of the canonical ruleset>`.
-  Records are de-duplicated per `session_ref` (most lines wins).
+  Records are de-duplicated per `session_ref` (most lines wins). An issuer MAY restrict the
+  credential to a period: the sessions whose start date (UTC calendar day) lies between two given
+  days, both included; `evidence[]` then lists only those records.
 - **Aufsichtsnachweis** (supervision) — `achievementType: "ext:Aufsichtsnachweis"`; level 1–3
   derived by the public rules `src/steerbook/regeln/aufsicht-v0.1.yaml` from records of the last
   365 days. No exam, no course, no register of persons, no acceptance record. If level 1 is not

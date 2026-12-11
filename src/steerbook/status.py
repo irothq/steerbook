@@ -23,6 +23,16 @@ def _zeilen(pfad: Path) -> list[str]:
         return []
 
 
+def _hook() -> bool | None:
+    """Ist der Hook in den Einstellungen von Claude Code eingetragen? None: Datei nicht lesbar."""
+    from . import haken
+
+    try:
+        return haken.eingerichtet(haken.lesen(haken.standard_pfad()))
+    except (ValueError, OSError):
+        return None
+
+
 def uebersicht(ort: Path) -> dict:
     from .wallet import DATEI, Wallet
 
@@ -56,10 +66,17 @@ def uebersicht(ort: Path) -> dict:
         "unlesbar": unlesbar, "letzter_beginn": letzter,
         "wartend": len(_zeilen(ort / WARTESCHLANGE)), "in_arbeit": len(_zeilen(ort / IN_ARBEIT)),
         "fehler": dict(sorted(gruende.items())),
+        "hook": _hook(),
     }
     if wallet_fehler:
         s["wallet_fehler"] = wallet_fehler
     return s
+
+
+def _hook_text(hook: bool | None) -> str:
+    if hook is None:
+        return "unbekannt (Einstellungen von Claude Code nicht lesbar)"
+    return "eingerichtet" if hook else "nicht eingerichtet (`steerbook hook-install`)"
 
 
 def als_text(s: dict) -> str:
@@ -72,6 +89,7 @@ def als_text(s: dict) -> str:
         f"Sitzungsnachweise: {s['nachweise']} (davon signiert: {s['signiert']})"
         + (f", unlesbar: {s['unlesbar']}" if s["unlesbar"] else ""),
         f"Letzter Beginn:    {s['letzter_beginn'] or '-'}",
+        f"Hook:              {_hook_text(s['hook'])}",
         f"Warteschlange:     {s['wartend']} wartend, {s['in_arbeit']} in Arbeit",
         f"Fehler:            {fehler}",
     ]

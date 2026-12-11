@@ -43,6 +43,37 @@ def zusammenfassung(record: dict) -> str:
     return " ".join(teile)
 
 
+def passende_sitzung(ort, salz: bytes, ordner, jetzt, max_alter_stunden: float = 12) -> dict | None:
+    """Der jüngste Sitzungsnachweis in `<ort>/records`, der in diesem Ordner lief und höchstens
+    `max_alter_stunden` vor `jetzt` endete. Zugeordnet wird über den gesalzenen Verweis auf den
+    Arbeitsordner (`project_ref`), so wie er beim Auswerten entstand: der Ordner selbst, auch
+    als aufgelöster Pfad (Symlinks)."""
+    import json
+    import os
+    from datetime import UTC, datetime, timedelta
+    from pathlib import Path
+
+    from .kanon import verweis
+    from .validieren import pruefe_record
+
+    kandidaten = {os.path.abspath(ordner), os.path.realpath(ordner)}
+    refs = {verweis(salz, "projekt:" + c) for c in kandidaten}
+    von = jetzt - timedelta(hours=max_alter_stunden)
+    beste, bestes_ende = None, None
+    for pfad in sorted((Path(ort) / "records").glob("*.json")):
+        try:
+            r = json.loads(pfad.read_text(encoding="utf-8"))
+            if r.get("project_ref") not in refs or pruefe_record(r):
+                continue
+            ende = datetime.strptime(r["ended"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+        except (OSError, ValueError, AttributeError, KeyError, TypeError):
+            continue
+        if von <= ende <= jetzt + timedelta(hours=1) and (
+                bestes_ende is None or (ende, r["id"]) > (bestes_ende, beste["id"])):
+            beste, bestes_ende = r, ende
+    return beste
+
+
 def nachricht_ergaenzen(nachricht: str, record: dict, mit_record: bool = True) -> str:
     """Hängt die Trailer an den Trailer-Block an (mit Leerzeile davor, falls es keinen gibt)."""
     zeilen = [assisted_by(record)] + ([steerbook_trailer(record)] if mit_record else [])

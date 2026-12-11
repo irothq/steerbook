@@ -9,6 +9,7 @@ Gezählt werden nur geprüfte Sitzungsnachweise mit dem Schlüssel derselben Wal
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from collections.abc import Callable
 from datetime import datetime, timedelta
@@ -176,18 +177,41 @@ def jwt_signieren(nachweis: dict, wallet) -> str:
     return kompakt_signieren(nutzlast, wallet.schluessel, wallet.kid)
 
 
-def gepruefte_records(records: list[dict], wallet, domain: str | None = None) -> list[dict]:
-    """Alle mit dem Schlüssel dieser Wallet signiert und gültig, sonst AusstellFehler;
-    dann nach Fachgebiet gefiltert und je Sitzung entdoppelt."""
+def _tag(wert: str | None, name: str) -> str | None:
+    if wert is None:
+        return None
+    try:
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", wert):
+            raise ValueError
+        return datetime.strptime(wert, "%Y-%m-%d").date().isoformat()
+    except (ValueError, TypeError):
+        raise AusstellFehler(
+            f"{name}: kein gültiges Datum «{wert}» (erwartet JJJJ-MM-TT, etwa 2026-03-31)"
+        ) from None
+
+
+def gepruefte_records(records: list[dict], wallet, domain: str | None = None,
+                      von: str | None = None, bis: str | None = None) -> list[dict]:
+    """Alle mit dem Schlüssel dieser Wallet signiert und gültig, sonst AusstellFehler; dann nach
+    Fachgebiet und Zeitraum gefiltert und je Sitzung entdoppelt. Zeitraum: Kalendertag (UTC) des
+    Beginns einer Sitzung, `von` und `bis` zählen mit."""
+    von, bis = _tag(von, "--von"), _tag(bis, "--bis")
+    if von and bis and von > bis:
+        raise AusstellFehler(f"Zeitraum: --von {von} liegt nach --bis {bis}")
     for r in records:
         befunde = record_pruefen(r, kid=wallet.kid)
         if befunde:
             raise AusstellFehler(f"{r.get('id', '?')}: {befunde[0]}")
     if domain:
         records = [r for r in records if r.get("domain") == domain]
+    if von or bis:
+        records = [r for r in records if (not von or r["started"][:10] >= von)
+                   and (not bis or r["started"][:10] <= bis)]
     records = entdoppeln(records)
     if not records:
-        raise AusstellFehler("keine Sitzungsnachweise" + (f" für {domain}" if domain else ""))
+        raise AusstellFehler(
+            "keine Sitzungsnachweise" + (f" für {domain}" if domain else "")
+            + (f" im Zeitraum {von or '…'} bis {bis or '…'}" if von or bis else ""))
     return records
 
 
@@ -202,12 +226,13 @@ def belege_aus(records: list[dict]) -> list[dict]:
 
 
 def steerbook_ausstellen(records: list[dict], wallet, jetzt: datetime, domain: str | None = None,
-                        status: dict | Callable[[], dict] | None = None) -> tuple[dict, str]:
+                        status: dict | Callable[[], dict] | None = None,
+                        von: str | None = None, bis: str | None = None) -> tuple[dict, str]:
     """→ (Nachweis, VC-JWT). Nicht geprüfte oder fremde Sitzungsnachweise werden abgewiesen.
 
     `status` darf eine Funktion sein: sie wird erst aufgerufen, wenn ausgestellt wird, damit ein
     Fehlschlag keinen Index der Statusliste verbraucht."""
-    records = gepruefte_records(records, wallet, domain)
+    records = gepruefte_records(records, wallet, domain, von, bis)
     if callable(status):
         status = status()
     werte = summen(records)

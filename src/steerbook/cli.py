@@ -116,6 +116,47 @@ def cmd_hook_sessionend(a) -> int:
     return 0
 
 
+def _einstellungen(a):
+    from . import haken
+
+    pfad = Path(a.settings) if a.settings else haken.standard_pfad()
+    return haken, pfad, haken.lesen(pfad)
+
+
+def cmd_hook_install(a) -> int:
+    haken, pfad, einst = _einstellungen(a)
+    if haken.eingerichtet(einst):
+        print(f"Hook schon eingerichtet in {pfad}; nichts zu tun.")
+        return 0
+    befehl = a.command or haken.standard_befehl()
+    neu = haken.einrichten(einst, befehl)
+    if not a.apply:
+        print(f"Nichts geschrieben. In {pfad} käme unter hooks.{haken.EREIGNIS} dazu:\n"
+              + json.dumps(haken.eintrag(befehl), indent=2, ensure_ascii=False)
+              + "\nZum Eintragen: steerbook hook-install --apply")
+        return 0
+    sicherung = haken.schreiben(pfad, neu)
+    print(f"Hook eingerichtet in {pfad}."
+          + (f" Vorherige Datei: {sicherung}." if sicherung else "")
+          + " Gilt für neue Sitzungen von Claude Code.")
+    return 0
+
+
+def cmd_hook_remove(a) -> int:
+    haken, pfad, einst = _einstellungen(a)
+    neu, n = haken.entfernen(einst)
+    if not n:
+        print(f"Hook nicht eingerichtet in {pfad}; nichts zu tun.")
+        return 0
+    if not a.apply:
+        print(f"Nichts geschrieben. Aus {pfad} würden {n} Eintrag/Einträge entfernt. "
+              f"Zum Entfernen: steerbook hook-remove --apply")
+        return 0
+    sicherung = haken.schreiben(pfad, neu)
+    print(f"Hook aus {pfad} entfernt ({n}). Vorherige Datei: {sicherung}.")
+    return 0
+
+
 def cmd_abarbeiten(a) -> int:
     from .beweis import record_signieren
     from .warteschlange import abarbeiten
@@ -182,7 +223,7 @@ def cmd_ausstellen(a) -> int:
     status = (lambda: eintrag_vergeben(heim, a.status_url)) if a.status_url else None
     try:
         nachweis, jwt = steerbook_ausstellen(records, wallet, jetzt, domain=a.domain,
-                                            status=status)
+                                            status=status, von=a.von, bis=a.bis)
     except AusstellFehler as e:
         print(f"FEHLER: {e}", file=sys.stderr)
         return 2
@@ -217,11 +258,95 @@ def cmd_aufsicht(a) -> int:
     return 0
 
 
+def _aktuelle_sitzung(a) -> dict | None:
+    """Jüngste Sitzung dieses Ordners; legt nie eine Wallet an."""
+    from .trailer import passende_sitzung
+    from .wallet import DATEI, Wallet
+
+    ort = _heim(a)
+    if not (ort / DATEI).exists():
+        return None
+    return passende_sitzung(ort, Wallet.laden(ort).salz, a.ordner or os.getcwd(), _jetzt(a),
+                            a.max_alter)
+
+
+def cmd_commit_trailer(a) -> int:
+    """Haken `prepare-commit-msg`: hängt `Assisted-by` an; hält nie einen Commit auf."""
+    import subprocess
+
+    from .trailer import assisted_by, steerbook_trailer
+
+    if a.quelle in ("merge", "squash"):
+        return 0
+    try:
+        record = _aktuelle_sitzung(a)
+        if record is None:
+            return 0
+        zeilen = [assisted_by(record)] + ([] if a.ohne_record else [steerbook_trailer(record)])
+        # git setzt die Zeilen vor die Kommentarzeilen und lässt vorhandene in Ruhe
+        befehl = ["git", "interpret-trailers", "--in-place", "--if-exists", "doNothing",
+                  "--if-missing", "add"]
+        for z in zeilen:
+            befehl += ["--trailer", z]
+        subprocess.run([*befehl, a.nachricht], capture_output=True, timeout=30)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    return 0
+
+
+def _git_haken(a):
+    from . import githaken, haken
+
+    pfad = githaken.haken_pfad(Path(a.repo))
+    return githaken, haken, pfad
+
+
+def cmd_git_hook_install(a) -> int:
+    githaken, haken, pfad = _git_haken(a)
+    if githaken.ist_eigener(pfad):
+        print(f"Git-Haken schon eingerichtet: {pfad}; nichts zu tun.")
+        return 0
+    if not a.apply:
+        print(f"Nichts geschrieben. Es entstünde {pfad}; jeder Commit in diesem Ordner bekäme die "
+              f"Zeile «Assisted-by» der letzten Sitzung (höchstens 12 Stunden alt).\n"
+              f"Zum Einrichten: steerbook git-hook-install --apply")
+        if pfad.exists():
+            print("Achtung: dort liegt schon ein anderer Haken; er würde nicht überschrieben.")
+        return 0
+    githaken.einrichten(pfad, haken.steerbook_befehl())
+    print(f"Git-Haken eingerichtet: {pfad}. Wirkt, wenn `git commit` in dem Ordner läuft, in dem "
+          f"die Sitzung lief.")
+    return 0
+
+
+def cmd_git_hook_remove(a) -> int:
+    githaken, _, pfad = _git_haken(a)
+    if not githaken.ist_eigener(pfad):
+        print(f"Git-Haken nicht eingerichtet: {pfad}; nichts zu tun.")
+        return 0
+    if not a.apply:
+        print(f"Nichts geschrieben. {pfad} würde entfernt. Zum Entfernen: "
+              f"steerbook git-hook-remove --apply")
+        return 0
+    githaken.entfernen(pfad)
+    print(f"Git-Haken entfernt: {pfad}.")
+    return 0
+
+
 def cmd_trailer(a) -> int:
     from .trailer import assisted_by, steerbook_trailer, zusammenfassung
     from .validieren import pruefe_record
 
-    record = _json_datei(a.record)
+    if a.aktuell == bool(a.record):
+        raise ValueError("entweder einen Sitzungsnachweis (Datei) oder --aktuell angeben")
+    if a.aktuell:
+        record = _aktuelle_sitzung(a)
+        if record is None:
+            print(f"keine Sitzung dieses Ordners in den letzten {a.max_alter:g} Stunden "
+                  f"(Ordner: {a.ordner or os.getcwd()})", file=sys.stderr)
+            return 1
+    else:
+        record = _json_datei(a.record)
     befunde = pruefe_record(record)
     if befunde:
         print(f"FEHLER: {befunde[0]}", file=sys.stderr)
@@ -317,6 +442,19 @@ def parser() -> argparse.ArgumentParser:
                    help="nur einreihen, kein Hintergrundlauf")
     s.set_defaults(f=cmd_hook_sessionend)
 
+    s = sub.add_parser("hook-install", help="Hook in den Einstellungen von Claude Code eintragen "
+                       "(ohne --apply: nur zeigen)")
+    s.add_argument("--settings", help="Einstellungsdatei (sonst ~/.claude/settings.json)")
+    s.add_argument("--command", help="Befehl des Hooks (sonst dieser Interpreter + steerbook)")
+    s.add_argument("--apply", action="store_true", help="wirklich schreiben")
+    s.set_defaults(f=cmd_hook_install)
+
+    s = sub.add_parser("hook-remove", help="eigenen Hook aus den Einstellungen entfernen "
+                       "(ohne --apply: nur zeigen)")
+    s.add_argument("--settings", help="Einstellungsdatei (sonst ~/.claude/settings.json)")
+    s.add_argument("--apply", action="store_true", help="wirklich schreiben")
+    s.set_defaults(f=cmd_hook_remove)
+
     s = sub.add_parser("abarbeiten", help="Warteschlange in Sitzungsnachweise umwandeln")
     s.set_defaults(f=cmd_abarbeiten)
 
@@ -332,6 +470,10 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--json", help="zusätzlich den ungesicherten Nachweis als JSON schreiben")
     s.add_argument("--records", help="Ordner mit Sitzungsnachweisen (sonst <heim>/records)")
     s.add_argument("--domain", help="nur Sitzungen dieses ESCO-Fachgebiets")
+    s.add_argument("--von", help="nur Sitzungen ab diesem Beginntag (JJJJ-MM-TT, UTC, "
+                   "eingeschlossen)")
+    s.add_argument("--bis", help="nur Sitzungen bis zu diesem Beginntag (JJJJ-MM-TT, UTC, "
+                   "eingeschlossen)")
     s.add_argument("--status-url", help="https-Adresse, unter der die Person die Statusliste "
                    "veröffentlicht (ohne: kein Widerruf möglich)")
     s.add_argument("--zeitpunkt", help="Ausstellungszeit JJJJ-MM-TTThh:mm:ssZ (sonst jetzt)")
@@ -346,11 +488,40 @@ def parser() -> argparse.ArgumentParser:
     s.set_defaults(f=cmd_aufsicht)
 
     s = sub.add_parser("trailer", help="Assisted-by (und Zusammenfassung) für die Commit-Nachricht")
-    s.add_argument("record", help="Sitzungsnachweis (JSON)")
+    s.add_argument("record", nargs="?", help="Sitzungsnachweis (JSON)")
+    s.add_argument("--aktuell", action="store_true",
+                   help="statt einer Datei: die jüngste Sitzung dieses Ordners aus <heim>/records")
+    s.add_argument("--ordner", help="Arbeitsordner der Sitzung (sonst der aktuelle)")
+    s.add_argument("--max-alter", type=float, default=12,
+                   help="höchstens so viele Stunden vor jetzt beendet (Vorgabe 12)")
+    s.add_argument("--zeitpunkt", help="Zeit statt jetzt (JJJJ-MM-TTThh:mm:ssZ)")
     s.add_argument("--zusammenfassung", action="store_true",
                    help="englischen Absatz fürs Changelog davor ausgeben")
     s.add_argument("--ohne-record", action="store_true", help="ohne Steerbook-Record-Trailer")
     s.set_defaults(f=cmd_trailer)
+
+    s = sub.add_parser("commit-trailer", help="Haken prepare-commit-msg: Assisted-by an die "
+                       "Nachricht hängen (hält nie einen Commit auf)")
+    s.add_argument("nachricht", help="Datei mit der Commit-Nachricht")
+    s.add_argument("quelle", nargs="?", help="Quelle laut git (merge, squash, …)")
+    s.add_argument("sha", nargs="?", help=argparse.SUPPRESS)
+    s.add_argument("--ordner", help="Arbeitsordner (sonst der aktuelle)")
+    s.add_argument("--max-alter", type=float, default=12)
+    s.add_argument("--zeitpunkt", help=argparse.SUPPRESS)
+    s.add_argument("--ohne-record", action="store_true", help="ohne Steerbook-Record-Zeile")
+    s.set_defaults(f=cmd_commit_trailer)
+
+    s = sub.add_parser("git-hook-install", help="Git-Haken einrichten, der jedem Commit "
+                       "Assisted-by anhängt (ohne --apply: nur zeigen)")
+    s.add_argument("--repo", default=".", help="Arbeitsordner (sonst der aktuelle)")
+    s.add_argument("--apply", action="store_true", help="wirklich schreiben")
+    s.set_defaults(f=cmd_git_hook_install)
+
+    s = sub.add_parser("git-hook-remove", help="eigenen Git-Haken entfernen "
+                       "(ohne --apply: nur zeigen)")
+    s.add_argument("--repo", default=".", help="Arbeitsordner (sonst der aktuelle)")
+    s.add_argument("--apply", action="store_true", help="wirklich schreiben")
+    s.set_defaults(f=cmd_git_hook_remove)
 
     s = sub.add_parser("struktur", help="Formatdrift: unbekannte Werte in zählrelevanten Feldern "
                        "(nur Zählungen, kein Inhalt; Code 1 bei Drift)")

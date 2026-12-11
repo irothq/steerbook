@@ -29,15 +29,17 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 | Command | What for |
 |---|---|
 | `steerbook extract <log.jsonl>` | session record from a Claude Code log |
-| `steerbook hook-sessionend` | hook for Claude Code (`docs/HOOK.md`; not installed automatically) |
+| `steerbook hook-install` / `hook-remove` | add or remove the hook in Claude Code's settings (shows first, writes only with `--apply`) |
+| `steerbook hook-sessionend` | the hook itself (`docs/HOOK.md`) |
 | `steerbook status` | overview (read-only): wallet, records, queue, errors — are sessions arriving? |
 | `steerbook abarbeiten` | queue → signed session records in `~/.steerbook/records/` |
 | `steerbook wallet` | create/show the wallet (`did:jwk`) |
-| `steerbook ausstellen -o steerbook.jwt` | Steerbook credential |
+| `steerbook ausstellen -o steerbook.jwt [--von DATE] [--bis DATE]` | Steerbook credential, optionally for a period (sessions starting on those days, UTC, both included) |
 | `steerbook aufsicht -o aufsicht.jwt` | supervision credential (or what is missing for level 1) |
 | `steerbook pruefen <file.jwt> [--records …] [--protokolle …]` | verify, optionally recount from logs |
 | `steerbook pruefseite -o verify.html` | verification page: one HTML file, no network |
-| `steerbook trailer <record.json> [--zusammenfassung]` | `Assisted-by` trailer + changelog paragraph (`docs/TRAILER.md`) |
+| `steerbook trailer <record.json> [--zusammenfassung]` | `Assisted-by` trailer + changelog paragraph (`docs/TRAILER.md`); `--aktuell`: the latest session of this folder |
+| `steerbook git-hook-install` / `git-hook-remove` | git hook that adds `Assisted-by` to every commit (shows first, writes only with `--apply`) |
 | `steerbook struktur <folder>` | format drift: unknown values in counted fields (counts only) |
 | `steerbook widerrufen <index>` / `steerbook statusliste` | revocation (W3C Bitstring Status List) |
 | `steerbook pruefstand-adapter` | system under test for the Conformbench runner (corpus `korpus/steerbook-cc`) |
@@ -51,7 +53,7 @@ Command names, CLI output and most internal documents are still in German; the s
 - Examples: `beispiele/` (regenerate with `beispiele/erzeugen.py`)
 - Conformance corpus (Conformbench schema `pruefstand/fall/v1`): `korpus/steerbook-cc/`
 - Tests and the log of deliberate failures: `docs/PRUEBAS.md`
-- Format drift: `docs/STRUKTUR.md` · Cursor (not built, and why): `docs/CURSOR.md`
+- Format drift: `docs/STRUKTUR.md` · Cursor and OpenCode (not built, and why): `docs/CURSOR.md`, `docs/OPENCODE.md`
 
 ## Tests
 
